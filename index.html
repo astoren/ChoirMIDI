@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="vendor/phosphor/regular/style.css">
 <link rel="stylesheet" href="vendor/phosphor/fill/style.css">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f7f5f1,#14110f);--ink:light-dark(#1d1915,#efe9df);--mut:light-dark(#5c544b,#a99f92);--card:light-dark(#fff,#201c18);--line:light-dark(#dcd6cc,#3a332c);--bd:light-dark(#8f877c,#6f675d);--thumb:light-dark(#fff,#d9d1c5);--onb:light-dark(#005fcc,#e6dfd4);--oni:light-dark(#ffffff,#1d1915);--tlbg:light-dark(#fdfcfa,#14110f);--acc:light-dark(#005fcc,#cfc6b8);--hdr:light-dark(#fbfaf8,#1f1c1a);--hb:light-dark(#1d1915,#34302c);--hbi:light-dark(#fbfaf8,#efe9df);--sb:light-dark(#1d1915,#3a3530);--sbi:light-dark(#f7f4ee,#efe9df);--accs:light-dark(#e9e4db,#2b2724)}
+:root{color-scheme:light dark;--bg:light-dark(#f7f5f1,#14110f);--ink:light-dark(#1d1915,#efe9df);--mut:light-dark(#5c544b,#a99f92);--card:light-dark(#fff,#201c18);--line:light-dark(#dcd6cc,#3a332c);--bd:light-dark(#8f877c,#6f675d);--thumb:light-dark(#fff,#d9d1c5);--onb:light-dark(#005fcc,#e6dfd4);--oni:light-dark(#ffffff,#1d1915);--tlbg:light-dark(#fdfcfa,#14110f);--acc:light-dark(#005fcc,#cfc6b8);--hdr:light-dark(#fbfaf8,#1f1c1a);--hb:light-dark(#005fcc,#34302c);--hbi:light-dark(#ffffff,#efe9df);--sb:light-dark(#1d1915,#3a3530);--sbi:light-dark(#f7f4ee,#efe9df);--accs:light-dark(#e9e4db,#2b2724)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
@@ -62,7 +62,7 @@ h1.logo{font:400 19px/1 Inter,system-ui,sans-serif;display:flex;align-items:base
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;z-index:30;font-size:15px;max-width:90vw}
 </style>
 <section id="vList">
-<header class="top" role="banner"><div class="w"><h1 class="logo" aria-label="ChoirMIDI"><span>Choir</span><b>MIDI</b></h1><button id="mode" aria-label="Fargemodus"><i class="ph ph-circle-half"></i></button><button class="up" id="upBtn" hidden><i class="ph ph-upload-simple"></i>Last opp</button><input type="file" id="upIn" accept=".mid,.midi,audio/midi,audio/x-midi" hidden></div></header>
+<header class="top" role="banner"><div class="w"><h1 class="logo" aria-label="ChoirMIDI"><span>Choir</span><b>MIDI</b></h1><button id="mode" aria-label="Fargemodus"><i class="ph ph-sun"></i></button><button class="up" id="upBtn" hidden><i class="ph ph-upload-simple"></i>Last opp</button><input type="file" id="upIn" accept=".mid,.midi,audio/midi,audio/x-midi" hidden></div></header>
 <main class="w"><h2 class="vh">Filer</h2>
 <div class="bar"><label class="srch"><i class="ph ph-magnifying-glass"></i><input type="search" id="q" placeholder="Søk" aria-label="Søk i filer" autocomplete="off"></label><label class="sort"><i class="ph ph-sort-ascending"></i><select id="sortSel" aria-label="Sorter"><option value="date">Nyeste</option><option value="name">Navn A–Å</option></select></label></div>
 <p class="tip" id="tip" hidden></p>
@@ -175,9 +175,11 @@ m.querySelector('.rn').onclick=async()=>{closeMenu(true);const v=await dialog({t
 m.querySelector('.del').onclick=async()=>{closeMenu(true);const v=await dialog({title:'Slette fila?',text:`«${f.name}» blir slettet fra denne enheten.`,ok:'Slett',danger:true});if(v)await del(f)};
 m.onclick=e=>e.stopPropagation();m.setAttribute('role','group');m.setAttribute('aria-label','Valg for '+f.name);li.append(m);openMenu=m;li.querySelector('.more').setAttribute('aria-expanded','true');m.querySelector('button').focus()}
 $('q').oninput=renderList;
-const MODES=[['auto','ph-circle-half','Automatisk fargemodus'],['light','ph-sun','Lys modus'],['dark','ph-moon','Mørk modus']];let mode='auto';try{mode=localStorage.getItem('mode')||'auto'}catch(e){}
-function applyMode(){const m=MODES.find(x=>x[0]===mode)||MODES[0];if(mode==='auto')document.documentElement.removeAttribute('data-theme');else document.documentElement.setAttribute('data-theme',mode);$('mode').innerHTML=`<i class="ph ${m[1]}"></i>`;$('mode').setAttribute('aria-label',m[2]+' (trykk for å bytte)');$('mode').title=m[2];draw()}
-$('mode').onclick=()=>{const k=MODES.findIndex(x=>x[0]===mode);mode=MODES[(k+1)%MODES.length][0];try{localStorage.setItem('mode',mode)}catch(e){}applyMode()};
+const sysDark=matchMedia('(prefers-color-scheme: dark)');let mode=null;try{const v=localStorage.getItem('mode');if(v==='light'||v==='dark')mode=v}catch(e){}
+const eff=()=>mode||(sysDark.matches?'dark':'light');
+function applyMode(){const cur=eff();document.documentElement.setAttribute('data-theme',cur);const next=cur==='dark'?'lys':'mørk';$('mode').innerHTML=`<i class="ph ${cur==='dark'?'ph-moon':'ph-sun'}"></i>`;$('mode').setAttribute('aria-label',`${cur==='dark'?'Mørk':'Lys'} modus. Trykk for ${next} modus`);$('mode').title='Bytt til '+next+' modus';draw()}
+sysDark.addEventListener('change',()=>{if(!mode)applyMode()});
+$('mode').onclick=()=>{mode=eff()==='dark'?'light':'dark';try{localStorage.setItem('mode',mode)}catch(e){}applyMode()};
 $('sortSel').onchange=e=>{sortBy=e.target.value;try{localStorage.setItem('sortBy',sortBy)}catch(e){}renderList()};
 async function upd(id,patch){try{await db.doc('files/'+id).update(patch)}catch(e){toast('Kunne ikke lagre: '+(e.message||e))}}
 async function del(f){try{await db.doc('files/'+f.id).delete();if(f.asset&&assets){try{await assets.delete(f.asset)}catch(e){}}toast('Fila er slettet')}catch(e){toast('Kunne ikke slette: '+(e.message||e))}}
