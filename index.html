@@ -134,7 +134,7 @@ h1.logo{font-size:24px;line-height:1;display:flex;align-items:baseline;color:lig
 </div>
 <div class="mh"><h2 class="mhh">Spor</h2><button type="button" id="reset"><i class="ph ph-arrow-counter-clockwise"></i>Tilbakestill</button></div>
 <div class="mix" id="mix"></div>
-<p class="hint"><i class="ph ph-speaker-simple-slash"></i> demp · <i class="ph ph-headphones"></i> solo · <i class="ph ph-star"></i> fremhev (en eller flere spor på fullt volum, de andre på 20 %). Trykk på et spornavn for å gi det nytt navn. Dra i noten for å spole, dobbelttapp og dra for å merke et område, og hold på en gul linje for å flytte den. Hører du ingen lyd på en eldre iPhone, sjekk at lydløs-bryteren er av.</p>
+<p class="hint"><i class="ph ph-speaker-simple-slash"></i> demp · <i class="ph ph-headphones"></i> solo · <i class="ph ph-star"></i> fremhev (en eller flere spor på fullt volum, de andre på 12 %). Trykk på et spornavn for å gi det nytt navn. Dra i noten for å spole, dobbelttapp og dra for å merke et område, og hold på en gul linje for å flytte den. Hører du ingen lyd på en eldre iPhone, sjekk at lydløs-bryteren er av.</p>
 </div>
 </main></section>
 
@@ -257,7 +257,7 @@ $('s'+i).onclick=()=>{st[i].s=!st[i].s;ui()};$('m'+i).onclick=()=>{st[i].m=!st[i
 $('v'+i).oninput=e=>{const nv=e.target.value/100;st.forEach((x,j)=>{if(j!==i&&!x.m)x.v=lvl(j)});st.forEach(x=>x.s=false);hl.clear();st[i].m=false;st[i].v=nv;ui()}})}
 $('reset').onclick=()=>{st.forEach(x=>{x.v=.8;x.m=false;x.s=false});hl.clear();ui()};
 function audible(i){const any=st.some(x=>x.s);return any?st[i].s:!st[i].m}
-function lvl(i){return audible(i)?(!hl.size?st[i].v:hl.has(i)?1:st[i].v*.2):0}
+function lvl(i){return audible(i)?(!hl.size?st[i].v:hl.has(i)?1:st[i].v*.15):0}
 function ui(){if(!D)return;st.forEach((x,i)=>{for(const[k,on]of[['s',x.s],['m',x.m],['h',hl.has(i)]]){$(k+i).classList.toggle('on',on);$(k+i).setAttribute('aria-pressed',on)}$('h'+i).querySelector('i').className=(hl.has(i)?'ph-fill':'ph')+' ph-star';$('c'+i).classList.toggle('off',!audible(i));$('c'+i).classList.toggle('hl',hl.has(i));
 const L=lvl(i),r=$('v'+i);r.value=Math.round(L*100);r.style.setProperty('--e',L*100+'%');$('p'+i).textContent=Math.round(L*100)+' %'});setGains();draw()}
 // tempo map
