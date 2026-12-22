@@ -1,11 +1,11 @@
 // ChoirMIDI – gjør appen tilgjengelig uten nett. Øk VERSION når filene endres.
-const VERSION = 'choirmidi-v2';
+const VERSION = 'choirmidi-v4';
 const FILES = [
   './', 'index.html', 'manifest.webmanifest',
   'vendor/Midi.js', 'vendor/fonts/fonts.css',
   'vendor/fonts/inter-latin-400-normal.woff2', 'vendor/fonts/inter-latin-500-normal.woff2',
   'vendor/fonts/inter-latin-600-normal.woff2', 'vendor/fonts/inter-latin-800-normal.woff2',
-  'vendor/fonts/dancing-script-latin-700-normal.woff2',
+  'vendor/fonts/gelasio-latin-400-normal.woff2', 'vendor/fonts/arimo-latin-700-normal.woff2',
   'vendor/phosphor/regular/style.css', 'vendor/phosphor/regular/Phosphor.woff2',
   'vendor/phosphor/fill/style.css', 'vendor/phosphor/fill/Phosphor-Fill.woff2',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="240" viewBox="0 0 1000 240" role="img" aria-labelledby="title desc">
+  <title id="title">ChoirMIDI – light logo</title>
+  <desc id="desc">Choir in an upright, light serif; MIDI in bold sans serif. Deep green lettering for light backgrounds.</desc>
+  <text x="50" y="169" fill="#06221F" font-size="148" letter-spacing="-4">
+    <tspan font-family="Georgia, 'Times New Roman', serif" font-weight="400">Choir</tspan><tspan font-family="Arial, Helvetica, sans-serif" font-weight="700" letter-spacing="-5">MIDI</tspan>
+  </text>
+</svg>

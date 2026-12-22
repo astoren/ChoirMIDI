@@ -55,4 +55,5 @@ Appen viser selv et tips om dette når den åpnes i nettleseren på en telefon.
 
 - MIDI-leseren `vendor/Midi.js` (@tonejs/midi): MIT-lisens
 - Ikonene `vendor/phosphor` (Phosphor Icons): MIT-lisens
-- Skriftene Inter og Dancing Script `vendor/fonts`: SIL Open Font License 1.1
+- Skriftene Inter, Gelasio og Arimo `vendor/fonts`: SIL Open Font License 1.1
+- Logoen `icons/logo-light.svg`: ChoirMIDI
