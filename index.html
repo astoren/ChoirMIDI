@@ -2,7 +2,20 @@
 <html lang="nb"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://choirmidi.goatcounter.com; font-src 'self'; connect-src 'self' https://choirmidi.goatcounter.com; worker-src 'self'; object-src 'none'; base-uri 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
-<title>ChoirMIDI</title>
+<title>ChoirMIDI – midispiller for korsangere</title>
+<meta name="description" content="Øv på korstemmen din med MIDI-filer: spill stemmene hver for seg, juster tempo og gjenta vanskelige takter. Helt gratis og uten reklame. Laget av Viggja Voices.">
+<link rel="canonical" href="https://viggjavoices.no/choirmidi">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Viggja Voices">
+<meta property="og:locale" content="nb_NO">
+<meta property="og:url" content="https://viggjavoices.no/choirmidi">
+<meta property="og:title" content="ChoirMIDI – midispiller for korsangere">
+<meta property="og:description" content="Øv på stemmen din med MIDI-filer, stemme for stemme. Virker på mobil, også uten nett. Helt gratis og uten reklame. Laget av Viggja Voices.">
+<meta property="og:image" content="https://viggjavoices.no/choirmidi/icons/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ChoirMIDI – midispiller for korsangere">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="vendor/fonts/fonts.css">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=2">
@@ -235,7 +248,7 @@ db.collection('files').onSnapshot(snap=>{clearTimeout(to);files=snap.docs.map(d=
 // ---------- routing
 let cur=null;const cache={};
 function route(){const id=location.hash.slice(1);const f=id&&files.find(x=>x.id===id);
-if(!f){if(id&&!files.length)return;stop();cur=null;document.documentElement.style.scrollPaddingTop='';document.title='ChoirMIDI';$('vPlay').hidden=true;$('vList').hidden=false;$('pmain').hidden=true;$('lmain').hidden=false;return}
+if(!f){if(id&&!files.length)return;stop();cur=null;document.documentElement.style.scrollPaddingTop='';document.title='ChoirMIDI – midispiller for korsangere';$('vPlay').hidden=true;$('vList').hidden=false;$('pmain').hidden=true;$('lmain').hidden=false;return}
 $('vList').hidden=true;$('vPlay').hidden=false;$('pmain').hidden=false;$('lmain').hidden=true;requestAnimationFrame(()=>document.documentElement.style.scrollPaddingTop=(document.querySelector('#vPlay .top').offsetHeight+document.querySelector('.player').offsetHeight+12)+'px');$('ptitle').textContent=f.name;$('ptitle').title=f.name;document.title=f.name;
 if(cur&&cur.id===f.id){cur=f;names();return}cur=f;load(f)}
 addEventListener('hashchange',route);
