@@ -55,5 +55,6 @@ Appen viser selv et tips om dette når den åpnes i nettleseren på en telefon.
 
 - MIDI-leseren `vendor/Midi.js` (@tonejs/midi): MIT-lisens
 - Ikonene `vendor/phosphor` (Phosphor Icons): MIT-lisens
+- Demosporet `demo/lotti-crucifixus-a-8.mid`: Antonio Lotti (1667–1740), Crucifixus a 8. Fri utgave fra Choral Public Domain Library (cpdl.org) under CPDL-lisensen.
 - Skriftene Inter, Gelasio og Arimo `vendor/fonts`: SIL Open Font License 1.1
 - Logoen `icons/logo-light.svg`: ChoirMIDI
