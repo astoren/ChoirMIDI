@@ -46,7 +46,7 @@ html:has(#vPlay:not([hidden])){scroll-padding-top:calc(290px + env(safe-area-ins
 h1{color:var(--ink);font:600 22px/1.2 Inter,system-ui,sans-serif;letter-spacing:-.01em;margin:0;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .top button{background:transparent;border-color:var(--line);color:var(--ink)}
 h1.logo{font-size:24px;line-height:1;display:flex;align-items:baseline;color:light-dark(#06221F,#f0eeeb);letter-spacing:-.027em}h1.logo span{font-family:Georgia,Gelasio,'Times New Roman',serif;font-weight:400}h1.logo b{font-family:Arial,Arimo,Helvetica,sans-serif;font-weight:700;letter-spacing:-.034em}
-.top .up{display:inline-flex;align-items:center;gap:6px;padding:0 20px;min-height:42px;height:42px;background:var(--hb);color:var(--hbi);border:0;font-weight:600;font-size:16px}.top .up i{font-size:20px}
+.top .up,.addrow .up{display:inline-flex;align-items:center;gap:6px;padding:0 20px;min-height:42px;height:42px;background:var(--hb);color:var(--hbi);border:0;font-weight:600;font-size:16px}.top .up i,.addrow .up i{font-size:20px}
 .tip{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));max-width:560px;margin:0 auto!important;z-index:25;box-shadow:0 6px 24px rgba(0,0,0,.18);display:flex;gap:10px;align-items:flex-start;background:light-dark(#e8f1fc,#0f2440);color:light-dark(#0b2a52,#dbe8fb);border:1px solid light-dark(#005fcc,#4d8fe6);border-radius:12px;padding:12px 14px;margin:4px 0 8px;font-size:15px;line-height:1.45}.tip>span{flex:1;padding-top:1px}.tip .x{flex:none;min-width:36px;min-height:36px;margin:-6px -8px -6px 0;border:0;background:transparent;color:inherit}.tip .x i{font-size:20px}body.hastip #files{padding-bottom:calc(var(--tipH,130px) + 40px)}body.hastip .toast{bottom:calc(16px + var(--tipH,130px) + 12px + env(safe-area-inset-bottom))}.tip>i{font-size:22px;color:light-dark(#005fcc,#7fb0f0);flex:none;margin-top:-1px}.tip i{vertical-align:-3px}
 .msg{color:var(--mut);padding:32px 0;text-align:center}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:14px}
@@ -64,14 +64,14 @@ h1.logo{font-size:24px;line-height:1;display:flex;align-items:baseline;color:lig
 .menu{position:absolute;right:0;top:54px;z-index:5;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.15);padding:6px;min-width:180px}
 .menu button{width:100%;display:flex;justify-content:flex-start;gap:10px;padding:0 12px;border:0;border-radius:8px;font-size:15px;background:transparent}.menu button:hover{background:var(--accs)}
 
-.dlg{position:fixed;left:0;right:0;top:0;height:100%;background:light-dark(rgba(20,24,22,.35),rgba(0,0,0,.6));-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);display:grid;place-items:end center;z-index:20;padding:16px 16px 50vh;overflow:auto}
-.dlg form{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;width:min(420px,100%);display:grid;gap:14px;box-shadow:0 12px 40px rgba(0,0,0,.18)}
-.dlg h2{margin:0;font-size:18px;font-weight:600}
+.dlg{position:fixed;left:0;right:0;top:0;height:100%;background:light-dark(rgba(20,24,22,.35),rgba(0,0,0,.6));-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);display:grid;place-items:center;z-index:20;padding:16px;overflow:hidden;overscroll-behavior:none}@media (max-width:600px){.dlg{align-items:start;padding:calc(env(safe-area-inset-top,0px) + 16px) 8px 16px}.dlg form{width:100%}}
+.dlg form{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:0;width:min(420px,100%);box-shadow:0 12px 40px rgba(0,0,0,.25);overflow:hidden;display:flex;flex-direction:column;max-height:calc(100dvh - env(safe-area-inset-top,0px) - 32px)}.dlg .mbody{overflow:auto;overscroll-behavior:contain}html.mopen,html.mopen body{overflow:hidden;overscroll-behavior:none}.mhd{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 10px 10px 20px;border-bottom:1px solid var(--line)}.mhd h2{margin:0;font-size:18px;font-weight:600;line-height:1.3}.mhd button{background:transparent;flex:none}.dlg .mbody{padding:16px 20px 20px;display:grid;gap:14px}
+
 .dlg p{margin:0;color:var(--mut);font-size:15px}
 .dlg input{height:44px;border:1px solid var(--bd);border-radius:10px;padding:0 12px;font-size:16px;background:var(--card);color:var(--ink)}
 .dlg .acts{display:flex;justify-content:flex-end;gap:10px}
 .dlg .acts button{padding:0 20px}
-.dlg .acts .pri{background:var(--onb);color:var(--oni);border-color:var(--onb);font-weight:600}.pri.danger{background:light-dark(#b3261e,#f2b8b5);border-color:light-dark(#b3261e,#f2b8b5);color:light-dark(#fff,#601410)}
+.dlg .acts .pri{background:var(--onb);color:var(--oni);border-color:var(--onb);font-weight:600}.dlg .acts .pri.danger{background:light-dark(#b3261e,#f2b8b5);border-color:light-dark(#b3261e,#f2b8b5);color:light-dark(#fff,#601410)}
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--card);color:var(--ink);border:1px solid var(--bd);box-shadow:0 6px 24px rgba(0,0,0,.18);padding:12px 14px;border-radius:12px;z-index:30;font-size:15px;max-width:min(560px,calc(100vw - 32px));width:max-content;display:flex;gap:10px;align-items:flex-start;line-height:1.4}.toast.ok{background:light-dark(#e7f6ec,#0f2e1c);color:light-dark(#0d3b1f,#d4f0dd);border:1px solid light-dark(#1a7f37,#3fb56b);box-shadow:0 6px 24px rgba(0,0,0,.18)}.toast.err{background:light-dark(#fbeeea,#221411);color:light-dark(#5a1d12,#f1d6cf);border:1px solid light-dark(#b8452c,#d0735c)}.toast.err i{font-size:22px;color:light-dark(#b8452c,#e8957a);flex:none;margin-top:-1px}.toast.ok i{font-size:22px;color:light-dark(#1a7f37,#5fd08a);flex:none;margin-top:-1px}
 .player{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:var(--hh,64px);z-index:2}
 .player .w{padding-block:14px}
@@ -117,10 +117,26 @@ h1.logo{font-size:24px;line-height:1;display:flex;align-items:baseline;color:lig
 @media(max-width:480px){.vol output{display:none}.vol{grid-template-columns:1fr}.tr{grid-template-columns:5.6em minmax(0,1fr) 44px 44px 44px;gap:6px}.tr .nm{font-size:15px}h1{font-size:20px}}
 .set select,.sort select{-webkit-appearance:none;appearance:none;padding:0 36px 0 12px;background-color:var(--card);background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 19px) 50%,calc(100% - 14px) 50%;background-size:5px 5px;background-repeat:no-repeat;cursor:pointer}
 #self{color:light-dark(rgba(0,0,0,.08),rgba(255,255,255,.08))}#selc{color:light-dark(#a8781a,#c8952c)}
+.top h1.logo{margin-right:auto}.addrow{padding:24px 0 10px}.addrow .up{width:100%;justify-content:center;height:48px;min-height:48px;background:light-dark(#005fcc,#2f6fdb);color:#fff}
+#help{border:1px solid var(--line);border-radius:16px;padding:0;width:min(560px,calc(100% - 24px));max-height:min(85dvh,760px);background:var(--card);color:var(--ink);box-shadow:0 12px 40px rgba(0,0,0,.25)}
+#help[open]{display:flex;flex-direction:column}@media (max-width:600px){#help{margin:calc(env(safe-area-inset-top,0px) + 16px) auto auto;width:calc(100% - 16px);max-width:none;max-height:calc(100dvh - env(safe-area-inset-top,0px) - 32px)}}
+#help::backdrop{background:light-dark(rgba(20,24,22,.35),rgba(0,0,0,.6));-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+
+#helpT:focus{outline:none}
+
+#help .hbody{overflow:auto;overscroll-behavior:contain;padding:4px 20px 20px;font-size:15px;line-height:1.5}
+#help h3{font-size:15px;font-weight:600;margin:18px 0 6px}
+#help ul{margin:0;padding-left:20px;display:grid;gap:6px}
+#help p{margin:0 0 6px}
+#help .small{font-size:13px;color:var(--mut)}#help .foot{font-size:12px;color:var(--mut);margin:22px 0 0;padding-top:12px;border-top:1px solid var(--line);text-align:center}
+#help .hl{list-style:none;padding:0;gap:10px}#help .hl>li{display:grid;grid-template-columns:24px 1fr;gap:10px;align-items:start}#help .hl>li>i,#help .hic{font-size:20px;line-height:1.2;color:var(--mut);display:flex;justify-content:center;padding-top:1px}#help .hic{padding-top:3px}#help .hic .dots{fill:var(--mut)}#help .hl span i{font-size:1.15em;vertical-align:-.2em;color:var(--ink)}
+#pmain{padding-bottom:calc(32px + env(safe-area-inset-bottom,0px))}
+#help b{font-weight:600}
 </style></head><body>
 <section id="vList">
-<header class="top" role="banner" aria-label="ChoirMIDI"><div class="w"><h1 class="logo"><span>Choir</span><b>MIDI</b></h1><button type="button" id="mode" aria-label="Fargemodus"><i class="ph ph-sun"></i></button><button type="button" class="up" id="upBtn" hidden><i class="ph ph-upload-simple"></i>Last opp</button><input type="file" id="upIn" accept=".mid,.midi,audio/midi,audio/x-midi" multiple hidden></div></header>
+<header class="top" role="banner" aria-label="ChoirMIDI"><div class="w"><h1 class="logo"><span>Choir</span><b>MIDI</b></h1><button type="button" id="helpBtn" aria-label="Hjelp og om appen" aria-haspopup="dialog"><i class="ph ph-question"></i></button><button type="button" id="mode" aria-label="Fargemodus"><i class="ph ph-sun"></i></button></div></header>
 <main class="w" id="lmain" aria-label="Filer"><h2 class="vh">Filer</h2>
+<div class="addrow"><button type="button" class="up" id="upBtn" hidden><i class="ph ph-plus"></i>Legg til MIDI-fil</button><input type="file" id="upIn" accept=".mid,.midi,audio/midi,audio/x-midi" multiple hidden></div>
 <div class="bar"><label class="srch"><i class="ph ph-magnifying-glass"></i><input type="search" id="q" placeholder="Søk" aria-label="Søk i filer" autocomplete="off"></label><label class="sort"><i class="ph ph-sort-ascending"></i><select id="sortSel" aria-label="Sorter"><option value="date">Nyeste</option><option value="name">Navn A–Å</option></select></label></div>
 <div class="tip" id="tip" role="note" aria-label="Tips" hidden></div>
 <p class="msg" id="lmsg" role="status">Laster filer …</p>
@@ -147,11 +163,38 @@ h1.logo{font-size:24px;line-height:1;display:flex;align-items:baseline;color:lig
 </div>
 <div class="mh"><h2 class="mhh">Spor</h2><button type="button" id="reset"><i class="ph ph-arrow-counter-clockwise"></i>Tilbakestill</button></div>
 <div class="mix" id="mix"></div>
-<p class="hint"><i class="ph ph-speaker-simple-slash"></i> demp · <i class="ph ph-headphones"></i> solo · <i class="ph ph-star"></i> fremhev (en eller flere spor på fullt volum, de andre på 12 %). Trykk på et spornavn for å gi det nytt navn. Dra i noten for å spole, dobbelttapp og dra for å merke et område, og hold på en gul linje for å flytte den. Hører du ingen lyd på en eldre iPhone, sjekk at lydløs-bryteren er av.</p>
 </div>
 </main></section>
 
-<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgT" aria-describedby="dlgP" hidden><form id="dlgF"><h2 id="dlgT">Dialog</h2><p id="dlgP"></p><input type="text" id="dlgI" maxlength="120" autocomplete="off" aria-label="Navn"><div class="acts"><button type="button" id="dlgC">Avbryt</button><button type="submit" class="pri" id="dlgOk">Lagre</button></div></form></div>
+<dialog id="help" aria-labelledby="helpT"><div class="mhd"><h2 id="helpT" tabindex="-1">Om ChoirMIDI</h2><button type="button" id="helpX" aria-label="Lukk"><i class="ph ph-x"></i></button></div>
+<section class="hbody mbody" tabindex="0" aria-labelledby="helpT">
+<h3>Slik bruker du appen</h3>
+<ul class="hl">
+<li><i class="ph ph-plus" aria-hidden="true"></i><span><b>Legg til filer:</b> Trykk på Legg til MIDI-fil og velg én eller flere MIDI-filer. Hver stemme i fila blir et eget spor.</span></li>
+<li><i class="ph-fill ph-play" aria-hidden="true"></i><span><b>Spill av:</b> Trykk på avspillingsknappen. <i class="ph ph-skip-back" aria-hidden="true"></i> går tilbake til start. Mellomromstasten starter og stopper på datamaskin.</span></li>
+<li><i class="ph ph-hand-swipe-left" aria-hidden="true"></i><span><b>Spole:</b> Dra i notefeltet. Et raskt sveip får notene til å gli videre, og et trykk stopper dem.</span></li>
+<li><i class="ph ph-repeat" aria-hidden="true"></i><span><b>Øve på et utdrag:</b> Skriv inn fra-takt <i class="ph ph-arrow-line-left" aria-hidden="true"></i> og til-takt <i class="ph ph-arrow-line-right" aria-hidden="true"></i>, eller dobbelttrykk og dra i notefeltet. Avspillingen gjentas mellom de gule linjene. Hold på en gul linje for å flytte den. <i class="ph ph-selection-slash" aria-hidden="true"></i> fjerner utvalget.</span></li>
+<li><i class="ph ph-sliders-horizontal" aria-hidden="true"></i><span><b>Sporene:</b> Juster volumet med glidebryteren. <i class="ph ph-speaker-simple-slash" aria-hidden="true"></i> demper, <i class="ph ph-headphones" aria-hidden="true"></i> spiller sporet alene, og <i class="ph ph-star" aria-hidden="true"></i> fremhever ett eller flere spor. Fremhevede spor spilles på fullt volum, de andre på 12 %. <i class="ph ph-arrow-counter-clockwise" aria-hidden="true"></i> Tilbakestill setter alt tilbake.</span></li>
+<li><i class="ph ph-metronome" aria-hidden="true"></i><span><b>Tempo og lyd:</b> Endre tempoet, og velg orgel eller piano med <i class="ph ph-piano-keys" aria-hidden="true"></i>.</span></li>
+<li><span class="hic"><svg class="dots" width="4" height="20" viewBox="0 0 4 20" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="2"/><circle cx="2" cy="10" r="2"/><circle cx="2" cy="18" r="2"/></svg></span><span><b>Gi nytt navn eller slett:</b> Bruk mer-knappen ved fila, eller øverst når fila er åpen. Trykk på et spornavn for å endre det.</span></li>
+</ul>
+<h3>Filer og begrensninger</h3>
+<ul>
+<li>Bare MIDI-filer (.mid eller .midi). Lydfiler som MP3 og notebilder (PDF) kan ikke brukes.</li>
+<li>Hver fil kan være på inntil 8 MB og ha inntil 200 000 noter. Vanlige korfiler er langt mindre.</li>
+<li>Filene lagres bare på denne enheten, i denne nettleseren. De sendes ikke noe sted og deles ikke med andre. Bytter du telefon eller sletter nettleserdata, må du legge dem til på nytt.</li>
+<li>Appen virker også uten nett når den først er åpnet. På iPhone kan du legge den på Hjem-skjermen via Del-knappen i Safari.</li>
+<li>Bruk bare filer du har rett til å bruke. Mange korverk er vernet av opphavsrett.</li>
+</ul>
+<h3>Hører du ingen lyd?</h3>
+<p>Sjekk at volumet på enheten er skrudd opp. På eldre iPhoner må lydløs-bryteren på siden være av.</p>
+<h3>Personvern</h3>
+<p>Appen bruker ingen informasjonskapsler. Vi teller besøk anonymt med GoatCounter, uten filnavn eller personopplysninger.</p>
+<h3>Lisenser</h3>
+<p class="small">Demosporet: Antonio Lotti, Crucifixus a 8, fri utgave fra Choral Public Domain Library (CPDL-lisens). MIDI-leser: @tonejs/midi (MIT). Ikoner: Phosphor (MIT). Skrifter: Inter, Gelasio og Arimo (SIL Open Font License). Besøkstelling: GoatCounter (ISC).</p>
+<p class="foot">Laget av Viggja Voices · Versjon <span id="ver"></span></p>
+</section></dialog>
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgT" aria-describedby="dlgP" hidden><form id="dlgF"><div class="mhd"><h2 id="dlgT">Dialog</h2><button type="button" id="dlgX" aria-label="Lukk"><i class="ph ph-x"></i></button></div><div class="mbody"><p id="dlgP"></p><input type="text" id="dlgI" maxlength="120" autocomplete="off" aria-label="Navn"><div class="acts"><button type="button" id="dlgC">Avbryt</button><button type="submit" class="pri" id="dlgOk">Lagre</button></div></div></form></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="vendor/Midi.js"></script>
@@ -167,16 +210,16 @@ let db=null,assets=null,files=[],sortBy='date',openMenu=null;
 try{sortBy=localStorage.getItem('sortBy')||'date'}catch(e){}
 function toast(t,kind){const e=$('toast');e.className='toast'+(kind?' '+kind:'');e.textContent='';if(kind){const i=document.createElement('i');i.className='ph-fill '+(kind==='ok'?'ph-check-circle':'ph-warning-circle');i.setAttribute('aria-hidden','true');e.append(i)}const sp=document.createElement('span');sp.textContent=t;e.append(sp);clearTimeout(toast.t);toast.t=setTimeout(()=>{e.textContent='';e.className='toast'},4500)}
 // ---------- dialog
-function dialog({title,text='',value=null,ok='Lagre',danger=false,noCancel=false}){$('dlgC').hidden=noCancel;const opener=document.activeElement;return new Promise(res=>{const d=$('dlg');$('dlgT').textContent=title;$('dlgP').textContent=text;$('dlgP').hidden=!text;const inp=$('dlgI');inp.hidden=value===null;inp.value=value??'';$('dlgOk').textContent=ok;$('dlgOk').classList.toggle('danger',danger);d.hidden=false;setTimeout(()=>(value===null?$('dlgOk'):inp).focus(),30);if(value!==null)inp.select();
-const done=v=>{d.hidden=true;setTimeout(()=>{if(opener&&opener.isConnected)opener.focus();else{const q=$('vList').hidden?$('back'):$('q');q&&q.focus()}},0);d.style.top='';d.style.height='';$('dlgF').onsubmit=null;$('dlgC').onclick=null;d.onclick=null;document.removeEventListener('keydown',esc);res(v)};
+function dialog({title,text='',value=null,ok='Lagre',danger=false,noCancel=false}){$('dlgC').hidden=noCancel;document.querySelector('#dlg .acts').hidden=noCancel;const opener=document.activeElement;return new Promise(res=>{const d=$('dlg');$('dlgT').textContent=title;$('dlgP').textContent=text;$('dlgP').hidden=!text;const inp=$('dlgI');inp.hidden=value===null;inp.value=value??'';$('dlgOk').textContent=ok;$('dlgOk').classList.toggle('danger',danger);d.hidden=false;document.documentElement.classList.add('mopen');setTimeout(()=>(value!==null?inp:noCancel?$('dlgX'):$('dlgOk')).focus(),30);if(value!==null)inp.select();
+const done=v=>{d.hidden=true;document.documentElement.classList.remove('mopen');setTimeout(()=>{if(opener&&opener.isConnected)opener.focus();else{const q=$('vList').hidden?$('back'):$('q');q&&q.focus()}},0);d.style.top='';d.style.height='';$('dlgF').onsubmit=null;$('dlgC').onclick=null;$('dlgX').onclick=null;d.onclick=null;document.removeEventListener('keydown',esc);res(v)};
 const esc=e=>{if(e.key==='Escape')done(null);else if(e.key==='Tab'){const f=[...d.querySelectorAll('input:not([hidden]),button:not([hidden])')];const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}};document.addEventListener('keydown',esc);
-$('dlgF').onsubmit=e=>{e.preventDefault();done(value===null?true:inp.value.trim())};$('dlgC').onclick=()=>done(null);d.onclick=e=>{if(e.target===d)done(null)}})}
+$('dlgF').onsubmit=e=>{e.preventDefault();done(value===null?true:inp.value.trim())};$('dlgC').onclick=()=>done(null);$('dlgX').onclick=()=>done(null);d.onclick=e=>{if(e.target===d)done(null)}})}
 // ---------- list
 const fmtDate=s=>{const d=new Date(s);return isNaN(d)?'':d.toLocaleDateString('nb-NO',{day:'numeric',month:'short',year:'numeric'})};
 function renderList(){const q=$('q').value.trim().toLowerCase();const L=files.filter(f=>!q||String(f.name).toLowerCase().includes(q)).sort(sortBy==='name'?(a,b)=>a.name.localeCompare(b.name,'nb'):(a,b)=>String(b.uploadedAt).localeCompare(String(a.uploadedAt)));
 $('sortSel').value=sortBy;
 
-$('lmsg').hidden=L.length>0;if(files.length&&!L.length)$('lmsg').textContent='Ingen treff.';else if(!files.length)$('lmsg').textContent=assets?'Ingen filer ennå. Trykk «Last opp» og velg en MIDI-fil fra telefonen.':'Ingen filer ennå.';
+$('lmsg').hidden=L.length>0;if(files.length&&!L.length)$('lmsg').textContent='Ingen treff.';else if(!files.length)$('lmsg').textContent=assets?'Ingen filer ennå. Trykk på Legg til MIDI-fil og velg en eller flere MIDI-filer (.mid) fra telefonen eller datamaskinen. Trykk på spørsmålstegnet øverst for hjelp.':'Ingen filer ennå.';
 const ul=$('files');ul.textContent='';
 for(const f of L){const li=document.createElement('li');const a=document.createElement('a');a.href='#'+f.id;a.innerHTML='<i class="ph ph-music-notes"></i><span><span class="t"></span><small></small></span>';a.querySelector('.t').textContent=f.name;a.querySelector('small').textContent=`${f.trackCount} spor · ${fmtDate(f.uploadedAt)}`;li.append(a);
 if(assets){const m=document.createElement('button');m.className='more';m.setAttribute('aria-label','Mer for '+f.name);m.setAttribute('aria-haspopup','true');m.setAttribute('aria-expanded','false');m.innerHTML='<svg class="dots" width="4" height="20" viewBox="0 0 4 20" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="2"/><circle cx="2" cy="10" r="2"/><circle cx="2" cy="18" r="2"/></svg>';m.onclick=e=>{e.stopPropagation();showMenu(li,f)};li.append(m)}
@@ -184,7 +227,8 @@ ul.append(li)}}
 let menuBtn=null;function closeMenu(focusBtn){if(openMenu){const b=menuBtn;openMenu.remove();openMenu=null;menuBtn=null;if(b){b.setAttribute('aria-expanded','false');if(focusBtn)b.focus()}}}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&openMenu)closeMenu(true)});
 document.addEventListener('click',closeMenu);
-function showMenu(li,f,btn){btn=btn||li.querySelector('.more');closeMenu();const m=document.createElement('div');m.className='menu';m.innerHTML='<button type="button" class="inf"><i class="ph ph-info"></i>Info og lisens</button><button type="button" class="rn"><i class="ph ph-pencil-simple"></i>Endre navn</button><button type="button" class="del"><i class="ph ph-trash"></i>Slett</button>';
+function showMenu(li,f,btn){btn=btn||li.querySelector('.more');closeMenu();const m=document.createElement('div');m.className='menu';m.innerHTML=(btn.id==='pmore'?'<button type="button" class="hlp"><i class="ph ph-question"></i>Hjelp</button>':'')+'<button type="button" class="inf"><i class="ph ph-info"></i>Info og lisens</button><button type="button" class="rn"><i class="ph ph-pencil-simple"></i>Endre navn</button><button type="button" class="del"><i class="ph ph-trash"></i>Slett</button>';
+{const h=m.querySelector('.hlp');if(h)h.onclick=()=>{closeMenu();openHelp(btn)}}
 m.querySelector('.inf').onclick=async()=>{closeMenu(true);await dialog({title:f.name,text:infoText(f),ok:'Lukk',noCancel:true})};
 m.querySelector('.rn').onclick=async()=>{closeMenu(true);const v=await dialog({title:'Endre navn',value:f.name});if(v&&v!==f.name)await upd(f.id,{name:v})};
 m.querySelector('.del').onclick=async()=>{closeMenu(true);const v=await dialog({title:'Slette fila?',text:`«${f.name}» blir slettet fra denne enheten.`,ok:'Slett',danger:true});if(v){await del(f);if(location.hash.slice(1)===f.id)location.hash=''}};
@@ -203,6 +247,12 @@ async function upd(id,patch){try{await db.doc('files/'+id).update(patch)}catch(e
 async function del(f){try{await db.doc('files/'+f.id).delete();if(f.asset&&assets){try{await assets.delete(f.asset)}catch(e){}}toast('Fila er slettet','ok')}catch(e){toast('Kunne ikke slette: '+(e.message||e),'err')}}
 // ---------- upload / parse
 $('upBtn').onclick=()=>$('upIn').click();
+const APP_VERSION='1.15 (22.12.2026)';$('ver').textContent=APP_VERSION;
+let helpFrom=null;function openHelp(from){helpFrom=from||$('helpBtn');const d=$('help');if(typeof d.showModal==='function')d.showModal();else d.setAttribute('open','');document.documentElement.classList.add('mopen');$('helpT').focus()}
+$('helpBtn').onclick=()=>openHelp($('helpBtn'));
+$('helpX').onclick=()=>$('help').close();
+$('help').addEventListener('click',e=>{if(e.target===$('help'))$('help').close()});
+$('help').addEventListener('close',()=>{document.documentElement.classList.remove('mopen');const f=helpFrom&&helpFrom.offsetParent?helpFrom:null;if(f)f.focus()});
 $('upIn').onchange=async e=>{const list=[...e.target.files];e.target.value='';if(!list.length)return;
 const ok=[],bad=[];if(list.length>1)toast('Lagrer '+list.length+' filer …');else toast('Lagrer …');
 for(const file of list){try{if(file.size>8e6)throw new Error('For stor');const buf=await file.arrayBuffer();const data=parseMidi(buf);if(!data.tracks.length)throw new Error('Fant ingen noter');if(data.tracks.reduce((a,t)=>a+t.notes.length,0)>200000)throw new Error('For mange noter');
