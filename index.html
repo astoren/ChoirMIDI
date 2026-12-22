@@ -135,7 +135,7 @@ h1.logo{font-size:24px;line-height:1;display:flex;align-items:baseline;color:lig
 #help .lsw{display:flex;gap:6px;margin:14px 0 2px}#help .lsw button{min-height:36px;padding:0 14px;font-size:14px;background:transparent}#help .lsw button[aria-pressed=true]{background:var(--onb);color:var(--oni);border-color:var(--onb);font-weight:600}
 </style></head><body>
 <section id="vList">
-<header class="top" role="banner" aria-label="ChoirMIDI"><div class="w"><h1 class="logo"><span>Choir</span><b>MIDI</b></h1><button type="button" id="helpBtn" aria-label="Hjelp og om appen" data-i18n-aria="help" aria-haspopup="dialog"><i class="ph ph-question"></i></button><button type="button" id="mode" aria-label="Fargemodus"><i class="ph ph-sun"></i></button></div></header>
+<header class="top" role="banner" aria-label="ChoirMIDI"><div class="w"><h1 class="logo"><span>Choir</span><b>MIDI</b></h1><button type="button" id="mode" aria-label="Fargemodus"><i class="ph ph-sun"></i></button><button type="button" id="helpBtn" aria-label="Hjelp og om appen" data-i18n-aria="help" aria-haspopup="dialog"><i class="ph ph-question"></i></button></div></header>
 <main class="w" id="lmain" aria-label="Filer" data-i18n-aria="files"><h2 class="vh" data-i18n="files">Filer</h2>
 <div class="addrow"><button type="button" class="up" id="upBtn" hidden><i class="ph ph-plus"></i><span data-i18n="add">Legg til MIDI-fil</span></button><input type="file" id="upIn" accept=".mid,.midi,audio/midi,audio/x-midi" multiple hidden></div>
 <div class="bar"><label class="srch"><i class="ph ph-magnifying-glass"></i><input type="search" id="q" placeholder="Søk" aria-label="Søk i filer" data-i18n-ph="search" data-i18n-aria="searchFiles" autocomplete="off"></label><label class="sort"><i class="ph ph-sort-ascending"></i><select id="sortSel" aria-label="Sorter" data-i18n-aria="sort"><option value="date" data-i18n="newest">Nyeste</option><option value="name" data-i18n="nameAZ">Navn A–Å</option></select></label></div>
@@ -308,7 +308,7 @@ async function upd(id,patch){try{await db.doc('files/'+id).update(patch)}catch(e
 async function del(f){try{await db.doc('files/'+f.id).delete();if(f.asset&&assets){try{await assets.delete(f.asset)}catch(e){}}toast(T.deleted,'ok')}catch(e){toast(T.delErr+(e.message||e),'err')}}
 // ---------- upload / parse
 $('upBtn').onclick=()=>$('upIn').click();
-const APP_VERSION='1.16 (22.12.2026)';$('ver').textContent=APP_VERSION;
+const APP_VERSION='1.17 (22.12.2026)';$('ver').textContent=APP_VERSION;
 let helpFrom=null;function openHelp(from){helpFrom=from||$('helpBtn');const d=$('help');if(typeof d.showModal==='function')d.showModal();else d.setAttribute('open','');document.documentElement.classList.add('mopen');$('helpT').focus()}
 $('helpBtn').onclick=()=>openHelp($('helpBtn'));
 $('helpX').onclick=()=>$('help').close();
