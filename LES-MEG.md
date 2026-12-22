@@ -54,6 +54,7 @@ Appen viser selv et tips om dette når den åpnes i nettleseren på en telefon.
 ## Lisenser
 
 - MIDI-leseren `vendor/Midi.js` (@tonejs/midi): MIT-lisens
+- Besøkstelling `vendor/goatcounter/count.js` (GoatCounter): ISC-lisens. Teller besøk uten informasjonskapsler; sender bare adressen uten #, en fast tittel («ChoirMIDI»), henvisende side og skjermstørrelse. Filnavn og filer sendes aldri. Telling skjer ikke i forhåndsvisning (iframe) eller på localhost.
 - Ikonene `vendor/phosphor` (Phosphor Icons): MIT-lisens
 - Demosporet `demo/lotti-crucifixus-a-8.mid`: Antonio Lotti (1667–1740), Crucifixus a 8. Fri utgave fra Choral Public Domain Library (cpdl.org) under CPDL-lisensen.
 - Skriftene Inter, Gelasio og Arimo `vendor/fonts`: SIL Open Font License 1.1

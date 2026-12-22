@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="nb"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'">
+<html lang="nb"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://choirmidi.goatcounter.com; font-src 'self'; connect-src 'self' https://choirmidi.goatcounter.com; worker-src 'self'; object-src 'none'; base-uri 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <title>ChoirMIDI</title>
@@ -142,6 +142,7 @@ h1.logo{font-size:24px;line-height:1;display:flex;align-items:baseline;color:lig
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="vendor/Midi.js"></script>
+<script data-goatcounter="https://choirmidi.goatcounter.com/count" data-goatcounter-settings='{"title":"ChoirMIDI"}' async src="vendor/goatcounter/count.js"></script>
 <script>
 try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
 addEventListener('DOMContentLoaded',()=>{const h=document.querySelector('#vPlay .top');const set=()=>{if(h.offsetHeight)document.documentElement.style.setProperty('--hh',h.offsetHeight+'px')};try{new ResizeObserver(set).observe(h)}catch(e){addEventListener('resize',set)}});
