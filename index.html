@@ -114,7 +114,7 @@ h1.logo{font-size:24px;line-height:1;display:flex;align-items:baseline;color:lig
 .tr.off .vol input{--c:light-dark(#a19c96,#6d6a66)}.tr.off .vol input{--hot:transparent;--halo:transparent}
 .hint{color:var(--mut);font-size:14px;margin:0 0 32px}
 @media(max-width:360px){.row3{gap:8px}.set label,.set .tempo{gap:5px}.tr{grid-template-columns:minmax(0,1fr) 44px 44px 44px!important;gap:2px 6px!important}.tr .nm{grid-column:1/-1;min-height:32px}.tp{gap:6px}}
-@media(max-width:480px){.vol output{display:none}.vol{grid-template-columns:1fr}.tr{grid-template-columns:5.6em minmax(0,1fr) 44px 44px 44px;gap:6px}.tr .nm{font-size:15px}h1{font-size:20px}}
+@media(max-width:480px){.vol output{display:none}.vol{grid-template-columns:1fr}.tr{grid-template-columns:6.2em minmax(0,1fr) 44px 44px 44px;gap:6px}.tr .nm{font-size:15px}h1{font-size:20px}}
 .set select,.sort select{-webkit-appearance:none;appearance:none;padding:0 36px 0 12px;background-color:var(--card);background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 19px) 50%,calc(100% - 14px) 50%;background-size:5px 5px;background-repeat:no-repeat;cursor:pointer}
 #self{color:light-dark(rgba(0,0,0,.08),rgba(255,255,255,.08))}#selc{color:light-dark(#a8781a,#c8952c)}
 .top h1.logo{margin-right:auto}.addrow{padding:24px 0 10px}.addrow .up{width:100%;justify-content:center;height:48px;min-height:48px;background:light-dark(#005fcc,#2f6fdb);color:#fff}
@@ -132,42 +132,45 @@ h1.logo{font-size:24px;line-height:1;display:flex;align-items:baseline;color:lig
 #help .hl{list-style:none;padding:0;gap:10px}#help .hl>li{display:grid;grid-template-columns:24px 1fr;gap:10px;align-items:start}#help .hl>li>i,#help .hic{font-size:20px;line-height:1.2;color:var(--mut);display:flex;justify-content:center;padding-top:1px}#help .hic{padding-top:3px}#help .hic .dots{fill:var(--mut)}#help .hl span i{font-size:1.15em;vertical-align:-.2em;color:var(--ink)}
 #pmain{padding-bottom:calc(32px + env(safe-area-inset-bottom,0px))}
 #help b{font-weight:600}
+#help .lsw{display:flex;gap:6px;margin:14px 0 2px}#help .lsw button{min-height:36px;padding:0 14px;font-size:14px;background:transparent}#help .lsw button[aria-pressed=true]{background:var(--onb);color:var(--oni);border-color:var(--onb);font-weight:600}
 </style></head><body>
 <section id="vList">
-<header class="top" role="banner" aria-label="ChoirMIDI"><div class="w"><h1 class="logo"><span>Choir</span><b>MIDI</b></h1><button type="button" id="helpBtn" aria-label="Hjelp og om appen" aria-haspopup="dialog"><i class="ph ph-question"></i></button><button type="button" id="mode" aria-label="Fargemodus"><i class="ph ph-sun"></i></button></div></header>
-<main class="w" id="lmain" aria-label="Filer"><h2 class="vh">Filer</h2>
-<div class="addrow"><button type="button" class="up" id="upBtn" hidden><i class="ph ph-plus"></i>Legg til MIDI-fil</button><input type="file" id="upIn" accept=".mid,.midi,audio/midi,audio/x-midi" multiple hidden></div>
-<div class="bar"><label class="srch"><i class="ph ph-magnifying-glass"></i><input type="search" id="q" placeholder="Søk" aria-label="Søk i filer" autocomplete="off"></label><label class="sort"><i class="ph ph-sort-ascending"></i><select id="sortSel" aria-label="Sorter"><option value="date">Nyeste</option><option value="name">Navn A–Å</option></select></label></div>
-<div class="tip" id="tip" role="note" aria-label="Tips" hidden></div>
-<p class="msg" id="lmsg" role="status">Laster filer …</p>
+<header class="top" role="banner" aria-label="ChoirMIDI"><div class="w"><h1 class="logo"><span>Choir</span><b>MIDI</b></h1><button type="button" id="helpBtn" aria-label="Hjelp og om appen" data-i18n-aria="help" aria-haspopup="dialog"><i class="ph ph-question"></i></button><button type="button" id="mode" aria-label="Fargemodus"><i class="ph ph-sun"></i></button></div></header>
+<main class="w" id="lmain" aria-label="Filer" data-i18n-aria="files"><h2 class="vh" data-i18n="files">Filer</h2>
+<div class="addrow"><button type="button" class="up" id="upBtn" hidden><i class="ph ph-plus"></i><span data-i18n="add">Legg til MIDI-fil</span></button><input type="file" id="upIn" accept=".mid,.midi,audio/midi,audio/x-midi" multiple hidden></div>
+<div class="bar"><label class="srch"><i class="ph ph-magnifying-glass"></i><input type="search" id="q" placeholder="Søk" aria-label="Søk i filer" data-i18n-ph="search" data-i18n-aria="searchFiles" autocomplete="off"></label><label class="sort"><i class="ph ph-sort-ascending"></i><select id="sortSel" aria-label="Sorter" data-i18n-aria="sort"><option value="date" data-i18n="newest">Nyeste</option><option value="name" data-i18n="nameAZ">Navn A–Å</option></select></label></div>
+<div class="tip" id="tip" role="note" aria-label="Tips" data-i18n-aria="tip" hidden></div>
+<p class="msg" id="lmsg" role="status" data-i18n="loading">Laster filer …</p>
 <ul id="files"></ul>
 </main>
 </section>
 
 <section id="vPlay" hidden>
-<header class="top" role="banner" aria-label="Spiller"><div class="w"><button type="button" id="back" aria-label="Tilbake til listen"><i class="ph ph-arrow-left"></i></button><h1 id="ptitle">ChoirMIDI</h1><button type="button" class="more" id="pmore" aria-label="Mer" aria-haspopup="true" aria-expanded="false"><svg class="dots" width="4" height="20" viewBox="0 0 4 20" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="2"/><circle cx="2" cy="10" r="2"/><circle cx="2" cy="18" r="2"/></svg></button></div></header>
-<main id="pmain" hidden aria-label="Spiller"><section class="player" aria-label="Avspilling"><div class="w">
+<header class="top" role="banner" aria-label="Spiller" data-i18n-aria="player"><div class="w"><button type="button" id="back" aria-label="Tilbake til listen" data-i18n-aria="back"><i class="ph ph-arrow-left"></i></button><h1 id="ptitle">ChoirMIDI</h1><button type="button" class="more" id="pmore" aria-label="Mer" data-i18n-aria="more" aria-haspopup="true" aria-expanded="false"><svg class="dots" width="4" height="20" viewBox="0 0 4 20" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="2"/><circle cx="2" cy="10" r="2"/><circle cx="2" cy="18" r="2"/></svg></button></div></header>
+<main id="pmain" hidden aria-label="Spiller" data-i18n-aria="player"><section class="player" aria-label="Avspilling" data-i18n-aria="playback"><div class="w">
 <div class="tp">
-<div class="pos"><b id="pos">1</b><small id="posOf">takt</small></div>
-<button type="button" id="stop" aria-label="Til start" title="Til start"><i class="ph ph-skip-back"></i></button>
-<button type="button" id="loop" aria-label="Gjenta mellom fra- og til-takt" aria-pressed="false" title="Gjenta mellom fra- og til-takt"><i class="ph ph-repeat"></i></button>
-<button type="button" id="clr" aria-label="Nullstill utvalg" title="Nullstill utvalg"><i class="ph ph-selection-slash"></i></button>
+<div class="pos"><b id="pos">1</b><small id="posOf" data-i18n="bar">takt</small></div>
+<button type="button" id="stop" aria-label="Til start" title="Til start" data-i18n-aria="toStart" data-i18n-title="toStart"><i class="ph ph-skip-back"></i></button>
+<button type="button" id="loop" aria-label="Gjenta mellom fra- og til-takt" aria-pressed="false" title="Gjenta mellom fra- og til-takt" data-i18n-aria="loop" data-i18n-title="loop"><i class="ph ph-repeat"></i></button>
+<button type="button" id="clr" aria-label="Nullstill utvalg" title="Nullstill utvalg" data-i18n-aria="clearSel" data-i18n-title="clearSel"><i class="ph ph-selection-slash"></i></button>
 <button type="button" id="play" aria-label="Spill"><i class="ph-fill ph-play"></i></button>
 </div>
-<div class="tl" id="tl" tabindex="0" role="slider" aria-label="Posisjon i stykket. Piltaster flytter én takt, Page Up og Page Down fire takter." aria-valuemin="1" aria-valuemax="1" aria-valuenow="1" aria-valuetext="Takt 1"><canvas id="cv" aria-hidden="true"></canvas><div class="hd"></div><span id="self" hidden></span><span id="selc" hidden></span></div>
+<div class="tl" id="tl" tabindex="0" role="slider" aria-label="Posisjon i stykket. Piltaster flytter én takt, Page Up og Page Down fire takter." data-i18n-aria="tl" aria-valuemin="1" aria-valuemax="1" aria-valuenow="1" aria-valuetext="Takt 1"><canvas id="cv" aria-hidden="true"></canvas><div class="hd"></div><span id="self" hidden></span><span id="selc" hidden></span></div>
 </div></section>
 <div class="w">
 <div class="set">
-<div class="tempo" role="group" aria-label="Tempo"><i class="ph ph-metronome"></i><span aria-hidden="true">Tempo</span> <input type="range" id="tempo" min="30" max="160" value="100" aria-label="Tempo"> <input type="number" id="tempoN" min="20" max="240" value="100" inputmode="numeric" aria-label="Tempo, slag per minutt"></div>
-<div class="row3"><label title="Fra takt"><i class="ph ph-arrow-line-left"></i><input type="number" id="bar" min="1" value="1" inputmode="numeric" aria-label="Fra takt"></label><label title="Til takt"><input type="number" id="barEnd" min="1" value="1" inputmode="numeric" aria-label="Til takt"><i class="ph ph-arrow-line-right"></i></label><label><i class="ph ph-piano-keys"></i><select id="snd" aria-label="Lyd"><option value="o" selected>Orgel</option><option value="p">Piano</option></select></label></div>
+<div class="tempo" role="group" aria-label="Tempo"><i class="ph ph-metronome"></i><span aria-hidden="true" data-i18n="tempo">Tempo</span> <input type="range" id="tempo" min="30" max="160" value="100" aria-label="Tempo" data-i18n-aria="tempo"> <input type="number" id="tempoN" min="20" max="240" value="100" inputmode="numeric" aria-label="Tempo, slag per minutt" data-i18n-aria="tempoBpm"></div>
+<div class="row3"><label title="Fra takt" data-i18n-title="fromBar"><i class="ph ph-arrow-line-left"></i><input type="number" id="bar" min="1" value="1" inputmode="numeric" aria-label="Fra takt" data-i18n-aria="fromBar"></label><label title="Til takt" data-i18n-title="toBar"><input type="number" id="barEnd" min="1" value="1" inputmode="numeric" aria-label="Til takt" data-i18n-aria="toBar"><i class="ph ph-arrow-line-right"></i></label><label><i class="ph ph-piano-keys"></i><select id="snd" aria-label="Lyd" data-i18n-aria="sound"><option value="o" selected data-i18n="organ">Orgel</option><option value="p" data-i18n="piano">Piano</option></select></label></div>
 </div>
-<div class="mh"><h2 class="mhh">Spor</h2><button type="button" id="reset"><i class="ph ph-arrow-counter-clockwise"></i>Tilbakestill</button></div>
+<div class="mh"><h2 class="mhh" data-i18n="tracks">Spor</h2><button type="button" id="reset"><i class="ph ph-arrow-counter-clockwise"></i><span data-i18n="reset">Tilbakestill</span></button></div>
 <div class="mix" id="mix"></div>
 </div>
 </main></section>
 
-<dialog id="help" aria-labelledby="helpT"><div class="mhd"><h2 id="helpT" tabindex="-1">Om ChoirMIDI</h2><button type="button" id="helpX" aria-label="Lukk"><i class="ph ph-x"></i></button></div>
+<dialog id="help" aria-labelledby="helpT"><div class="mhd"><h2 id="helpT" tabindex="-1" data-i18n="about">Om ChoirMIDI</h2><button type="button" id="helpX" aria-label="Lukk" data-i18n-aria="close"><i class="ph ph-x"></i></button></div>
 <section class="hbody mbody" tabindex="0" aria-labelledby="helpT">
+<div class="lsw" role="group" aria-label="Språk / Language"><button type="button" data-setlang="nb" aria-pressed="false">Norsk</button><button type="button" data-setlang="en" aria-pressed="false">English</button></div>
+<div data-lang="nb" lang="nb">
 <h3>Slik bruker du appen</h3>
 <ul class="hl">
 <li><i class="ph ph-plus" aria-hidden="true"></i><span><b>Legg til filer:</b> Trykk på Legg til MIDI-fil og velg én eller flere MIDI-filer. Hver stemme i fila blir et eget spor.</span></li>
@@ -192,9 +195,35 @@ h1.logo{font-size:24px;line-height:1;display:flex;align-items:baseline;color:lig
 <p>Appen bruker ingen informasjonskapsler. Vi teller besøk anonymt med GoatCounter, uten filnavn eller personopplysninger.</p>
 <h3>Lisenser</h3>
 <p class="small">Demosporet: Antonio Lotti, Crucifixus a 8, fri utgave fra Choral Public Domain Library (CPDL-lisens). MIDI-leser: @tonejs/midi (MIT). Ikoner: Phosphor (MIT). Skrifter: Inter, Gelasio og Arimo (SIL Open Font License). Besøkstelling: GoatCounter (ISC).</p>
-<p class="foot">Laget av Viggja Voices · Versjon <span id="ver"></span></p>
+</div><div data-lang="en" lang="en" hidden>
+<h3>How to use the app</h3>
+<ul class="hl">
+<li><i class="ph ph-plus" aria-hidden="true"></i><span><b>Add files:</b> Tap Add MIDI file and choose one or more MIDI files. Each voice in the file becomes its own track.</span></li>
+<li><i class="ph-fill ph-play" aria-hidden="true"></i><span><b>Play:</b> Tap the play button. <i class="ph ph-skip-back" aria-hidden="true"></i> goes back to the start. On a computer, the space bar starts and stops playback.</span></li>
+<li><i class="ph ph-hand-swipe-left" aria-hidden="true"></i><span><b>Scrub:</b> Drag the note view. A quick swipe lets the notes glide on, and a tap stops them.</span></li>
+<li><i class="ph ph-repeat" aria-hidden="true"></i><span><b>Practise a passage:</b> Enter the start bar <i class="ph ph-arrow-line-left" aria-hidden="true"></i> and end bar <i class="ph ph-arrow-line-right" aria-hidden="true"></i>, or double-tap and drag in the note view. Playback repeats between the yellow lines. Press and hold a yellow line to move it. <i class="ph ph-selection-slash" aria-hidden="true"></i> clears the selection.</span></li>
+<li><i class="ph ph-sliders-horizontal" aria-hidden="true"></i><span><b>Tracks:</b> Adjust the volume with the slider. <i class="ph ph-speaker-simple-slash" aria-hidden="true"></i> mutes, <i class="ph ph-headphones" aria-hidden="true"></i> plays the track alone, and <i class="ph ph-star" aria-hidden="true"></i> highlights one or more tracks. Highlighted tracks play at full volume, the others at 12%. <i class="ph ph-arrow-counter-clockwise" aria-hidden="true"></i> Reset restores everything.</span></li>
+<li><i class="ph ph-metronome" aria-hidden="true"></i><span><b>Tempo and sound:</b> Change the tempo, and choose organ or piano with <i class="ph ph-piano-keys" aria-hidden="true"></i>.</span></li>
+<li><span class="hic"><svg class="dots" width="4" height="20" viewBox="0 0 4 20" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="2"/><circle cx="2" cy="10" r="2"/><circle cx="2" cy="18" r="2"/></svg></span><span><b>Rename or delete:</b> Use the more button next to the file, or at the top when the file is open. Tap a track name to change it.</span></li>
+</ul>
+<h3>Files and limits</h3>
+<ul>
+<li>MIDI files only (.mid or .midi). Audio files such as MP3 and sheet music images (PDF) cannot be used.</li>
+<li>Each file can be up to 8 MB with up to 200,000 notes. Typical choir files are much smaller.</li>
+<li>Files are stored only on this device, in this browser. They are not sent anywhere or shared with anyone. If you change phones or clear your browser data, you need to add them again.</li>
+<li>Once opened, the app also works offline. On iPhone, you can add it to your Home Screen with the Share button in Safari.</li>
+<li>Only use files you have the right to use. Many choral works are protected by copyright.</li>
+</ul>
+<h3>No sound?</h3>
+<p>Check that the volume on your device is turned up. On older iPhones, the silent switch on the side must be off.</p>
+<h3>Privacy</h3>
+<p>The app uses no cookies. We count visits anonymously with GoatCounter, without file names or personal data.</p>
+<h3>Licenses</h3>
+<p class="small">Demo track: Antonio Lotti, Crucifixus a 8, free edition from the Choral Public Domain Library (CPDL license). MIDI reader: @tonejs/midi (MIT). Icons: Phosphor (MIT). Fonts: Inter, Gelasio and Arimo (SIL Open Font License). Visit counting: GoatCounter (ISC).</p>
+</div>
+<p class="foot"><span data-i18n="madeBy">Laget av Viggja Voices</span> · <span data-i18n="version">Versjon</span> <span id="ver"></span></p>
 </section></dialog>
-<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgT" aria-describedby="dlgP" hidden><form id="dlgF"><div class="mhd"><h2 id="dlgT">Dialog</h2><button type="button" id="dlgX" aria-label="Lukk"><i class="ph ph-x"></i></button></div><div class="mbody"><p id="dlgP"></p><input type="text" id="dlgI" maxlength="120" autocomplete="off" aria-label="Navn"><div class="acts"><button type="button" id="dlgC">Avbryt</button><button type="submit" class="pri" id="dlgOk">Lagre</button></div></div></form></div>
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgT" aria-describedby="dlgP" hidden><form id="dlgF"><div class="mhd"><h2 id="dlgT">Dialog</h2><button type="button" id="dlgX" aria-label="Lukk" data-i18n-aria="close"><i class="ph ph-x"></i></button></div><div class="mbody"><p id="dlgP"></p><input type="text" id="dlgI" maxlength="120" autocomplete="off" aria-label="Navn" data-i18n-aria="name"><div class="acts"><button type="button" id="dlgC" data-i18n="cancel">Avbryt</button><button type="submit" class="pri" id="dlgOk">Lagre</button></div></div></form></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="vendor/Midi.js"></script>
@@ -204,77 +233,109 @@ try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
 addEventListener('DOMContentLoaded',()=>{const h=document.querySelector('#vPlay .top');const set=()=>{if(h.offsetHeight)document.documentElement.style.setProperty('--hh',h.offsetHeight+'px')};try{new ResizeObserver(set).observe(h)}catch(e){addEventListener('resize',set)}});
 {
 const $=i=>document.getElementById(i);
+// ---------- language
+const L10N={
+nb:{help:'Hjelp og om appen',files:'Filer',add:'Legg til MIDI-fil',search:'Søk',searchFiles:'Søk i filer',sort:'Sorter',newest:'Nyeste',nameAZ:'Navn A–Å',tip:'Tips',loading:'Laster filer …',player:'Spiller',back:'Tilbake til listen',more:'Mer',playback:'Avspilling',bar:'takt',toStart:'Til start',loop:'Gjenta mellom fra- og til-takt',clearSel:'Nullstill utvalg',tl:'Posisjon i stykket. Piltaster flytter én takt, Page Up og Page Down fire takter.',tempo:'Tempo',tempoBpm:'Tempo, slag per minutt',fromBar:'Fra takt',toBar:'Til takt',sound:'Lyd',organ:'Orgel',piano:'Piano',tracks:'Spor',reset:'Tilbakestill',about:'Om ChoirMIDI',close:'Lukk',name:'Navn',cancel:'Avbryt',save:'Lagre',madeBy:'Laget av Viggja Voices',version:'Versjon',
+title:'ChoirMIDI – midispiller for korsangere',noMatch:'Ingen treff.',empty:'Ingen filer ennå. Trykk på Legg til MIDI-fil og velg en eller flere MIDI-filer (.mid) fra telefonen eller datamaskinen. Trykk på spørsmålstegnet øverst for hjelp.',emptyShort:'Ingen filer ennå.',
+nTracks:n=>`${n} spor`,addedOn:d=>`lagt til ${d}`,moreFor:n=>'Mer for '+n,optionsFor:n=>'Valg for '+n,mHelp:'Hjelp',mInfo:'Info og lisens',mRename:'Endre navn',mDelete:'Slett',delTitle:'Slette fila?',delText:n=>`«${n}» blir slettet fra denne enheten.`,
+work:'Verk',composer:'Komponist',edition:'Utgave',source:'Kilde',license:'Lisens',fileNote:'Merknad i fila',noLicense:'Ingen lisensinformasjon er registrert for denne fila. Filer du legger til selv, må du ha rett til å bruke.',
+demoEdition:'Fri utgave fra Choral Public Domain Library (CPDL)',demoLicense:'CPDL-lisensen. Fritt å kopiere, dele og fremføre.',demoNote:'Demospor. Du kan slette det; det kommer ikke tilbake.',
+modeLabel:(c,n)=>`${c==='dark'?'Mørk':'Lys'} modus. Trykk for ${n==='dark'?'mørk':'lys'} modus`,modeTitle:n=>`Bytt til ${n==='dark'?'mørk':'lys'} modus`,
+saveErr:'Kunne ikke lagre: ',deleted:'Fila er slettet',delErr:'Kunne ikke slette: ',savingN:n=>`Lagrer ${n} filer …`,saving:'Lagrer …',savedOne:n=>`«${n}» er lagret på denne enheten`,savedN:n=>`${n} filer er lagret på denne enheten`,partial:(n,b)=>`${n===1?'1 fil':n+' filer'} lagret. Kunne ikke lese: ${b}`,readErrOne:n=>`Kunne ikke lese fila «${n}». Er det en MIDI-fil?`,readErrN:b=>'Kunne ikke lese filene: '+b,
+openErr:'Kunne ikke åpne fila',noIDB:'Denne nettleseren kan ikke lagre filer. Prøv Safari eller Chrome.',listTimeout:'Fillista svarer ikke. Prøv å laste siden på nytt.',fetchErr:'Kunne ikke hente filene: ',trackN:n=>`Spor ${n}`,
+volume:'Volum',mute:'Demp',solo:'Solo',highlight:'Fremhev',renameTrack:'Endre navn på spor',play:'Spill',pause:'Pause',barOf:n=>'takt av '+n,barValue:(b,n)=>`Takt ${b} av ${n}`,
+tipIos:'Legg ChoirMIDI på Hjem-skjermen så filene dine blir liggende: trykk på Del-knappen <i class="ph ph-export"></i> i Safari og velg «Legg til på Hjem-skjerm».',tipAndroid:'Installer ChoirMIDI så filene dine blir liggende: trykk på menyen <i class="ph ph-dots-three-vertical"></i> i Chrome og velg «Installer app» eller «Legg til på startskjermen».',closeTip:'Lukk tipset',
+voices:{soprano:'Sopran',alto:'Alt',tenor:'Tenor',bass:'Bass'},pct:v=>v+' %',locale:'nb-NO'},
+en:{help:'Help and about',files:'Files',add:'Add MIDI file',search:'Search',searchFiles:'Search files',sort:'Sort',newest:'Newest',nameAZ:'Name A–Z',tip:'Tip',loading:'Loading files …',player:'Player',back:'Back to list',more:'More',playback:'Playback',bar:'bar',toStart:'Back to start',loop:'Repeat between start and end bar',clearSel:'Clear selection',tl:'Position in the piece. Arrow keys move one bar, Page Up and Page Down four bars.',tempo:'Tempo',tempoBpm:'Tempo, beats per minute',fromBar:'Start bar',toBar:'End bar',sound:'Sound',organ:'Organ',piano:'Piano',tracks:'Tracks',reset:'Reset',about:'About ChoirMIDI',close:'Close',name:'Name',cancel:'Cancel',save:'Save',madeBy:'Made by Viggja Voices',version:'Version',
+title:'ChoirMIDI – MIDI player for choir singers',noMatch:'No matches.',empty:'No files yet. Tap Add MIDI file and choose one or more MIDI files (.mid) from your phone or computer. Tap the question mark at the top for help.',emptyShort:'No files yet.',
+nTracks:n=>`${n} ${n===1?'track':'tracks'}`,addedOn:d=>`added ${d}`,moreFor:n=>'More for '+n,optionsFor:n=>'Options for '+n,mHelp:'Help',mInfo:'Info and license',mRename:'Rename',mDelete:'Delete',delTitle:'Delete this file?',delText:n=>`“${n}” will be deleted from this device.`,
+work:'Work',composer:'Composer',edition:'Edition',source:'Source',license:'License',fileNote:'Note in the file',noLicense:'No license information is registered for this file. Only add files you have the right to use.',
+demoEdition:'Free edition from the Choral Public Domain Library (CPDL)',demoLicense:'CPDL license. Free to copy, share and perform.',demoNote:'Demo track. You can delete it; it will not come back.',
+modeLabel:(c,n)=>`${c==='dark'?'Dark':'Light'} mode. Tap for ${n} mode`,modeTitle:n=>`Switch to ${n} mode`,
+saveErr:'Could not save: ',deleted:'File deleted',delErr:'Could not delete: ',savingN:n=>`Saving ${n} files …`,saving:'Saving …',savedOne:n=>`“${n}” is saved on this device`,savedN:n=>`${n} files are saved on this device`,partial:(n,b)=>`${n===1?'1 file':n+' files'} saved. Could not read: ${b}`,readErrOne:n=>`Could not read “${n}”. Is it a MIDI file?`,readErrN:b=>'Could not read the files: '+b,
+openErr:'Could not open the file',noIDB:'This browser cannot store files. Try Safari or Chrome.',listTimeout:'The file list is not responding. Try reloading the page.',fetchErr:'Could not load the files: ',trackN:n=>`Track ${n}`,
+volume:'Volume',mute:'Mute',solo:'Solo',highlight:'Highlight',renameTrack:'Rename track',play:'Play',pause:'Pause',barOf:n=>'bar of '+n,barValue:(b,n)=>`Bar ${b} of ${n}`,
+tipIos:'Add ChoirMIDI to your Home Screen so your files stay put: tap the Share button <i class="ph ph-export"></i> in Safari and choose “Add to Home Screen”.',tipAndroid:'Install ChoirMIDI so your files stay put: tap the menu <i class="ph ph-dots-three-vertical"></i> in Chrome and choose “Install app” or “Add to Home screen”.',closeTip:'Close tip',
+voices:{soprano:'Soprano',alto:'Alto',tenor:'Tenor',bass:'Bass'},pct:v=>v+'%',locale:'en-GB'}};
+const LANG=(()=>{let l=null;try{l=localStorage.getItem('lang')}catch(e){}if(l==='nb'||l==='en')return l;const nav=(navigator.languages&&navigator.languages[0])||navigator.language||'nb';return /^(nb|no|nn)\b/i.test(nav)?'nb':'en'})();
+const T=L10N[LANG];
+function applyLang(){document.documentElement.lang=LANG;
+document.querySelectorAll('[data-i18n]').forEach(e=>{const v=T[e.dataset.i18n];if(typeof v==='string')e.textContent=v});
+for(const[a,attr]of[['aria','aria-label'],['title','title'],['ph','placeholder']])document.querySelectorAll(`[data-i18n-${a}]`).forEach(e=>{const v=T[e.getAttribute(`data-i18n-${a}`)];if(typeof v==='string')e.setAttribute(attr,v)});
+document.querySelectorAll('#help [data-lang]').forEach(e=>{e.hidden=e.dataset.lang!==LANG});
+document.querySelectorAll('[data-setlang]').forEach(b=>{b.setAttribute('aria-pressed',String(b.dataset.setlang===LANG));b.onclick=()=>{if(b.dataset.setlang===LANG)return;try{localStorage.setItem('lang',b.dataset.setlang)}catch(e){}location.reload()}})}
+applyLang();
 const hideIcons=r=>r.querySelectorAll&&r.querySelectorAll('i[class*="ph"]:not([aria-hidden])').forEach(i=>i.setAttribute('aria-hidden','true'));hideIcons(document);new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1){if(n.matches('i[class*="ph"]'))n.setAttribute('aria-hidden','true');hideIcons(n)}}))).observe(document.body,{childList:true,subtree:true});
 const PALS={light:['#d1342f','#d9690b','#7e3fd0','#c02f9a','#0f8a4f','#0a85a0','#2563eb','#64748b','#b7791f','#be185d','#0f766e','#6d28d9'],dark:['#ff6b5b','#ffa630','#b388ff','#f472d0','#34d399','#22d3ee','#60a5fa','#a5b4c8','#fbbf24','#fb7185','#2dd4bf','#a78bfa']};const pal=()=>document.documentElement.dataset.theme==='dark'?PALS.dark:PALS.light;
 let db=null,assets=null,files=[],sortBy='date',openMenu=null;
 try{sortBy=localStorage.getItem('sortBy')||'date'}catch(e){}
 function toast(t,kind){const e=$('toast');e.className='toast'+(kind?' '+kind:'');e.textContent='';if(kind){const i=document.createElement('i');i.className='ph-fill '+(kind==='ok'?'ph-check-circle':'ph-warning-circle');i.setAttribute('aria-hidden','true');e.append(i)}const sp=document.createElement('span');sp.textContent=t;e.append(sp);clearTimeout(toast.t);toast.t=setTimeout(()=>{e.textContent='';e.className='toast'},4500)}
 // ---------- dialog
-function dialog({title,text='',value=null,ok='Lagre',danger=false,noCancel=false}){$('dlgC').hidden=noCancel;document.querySelector('#dlg .acts').hidden=noCancel;const opener=document.activeElement;return new Promise(res=>{const d=$('dlg');$('dlgT').textContent=title;$('dlgP').textContent=text;$('dlgP').hidden=!text;const inp=$('dlgI');inp.hidden=value===null;inp.value=value??'';$('dlgOk').textContent=ok;$('dlgOk').classList.toggle('danger',danger);d.hidden=false;document.documentElement.classList.add('mopen');setTimeout(()=>(value!==null?inp:noCancel?$('dlgX'):$('dlgOk')).focus(),30);if(value!==null)inp.select();
+function dialog({title,text='',value=null,ok=T.save,danger=false,noCancel=false}){$('dlgC').hidden=noCancel;document.querySelector('#dlg .acts').hidden=noCancel;const opener=document.activeElement;return new Promise(res=>{const d=$('dlg');$('dlgT').textContent=title;$('dlgP').textContent=text;$('dlgP').hidden=!text;const inp=$('dlgI');inp.hidden=value===null;inp.value=value??'';$('dlgOk').textContent=ok;$('dlgOk').classList.toggle('danger',danger);d.hidden=false;document.documentElement.classList.add('mopen');setTimeout(()=>(value!==null?inp:noCancel?$('dlgX'):$('dlgOk')).focus(),30);if(value!==null)inp.select();
 const done=v=>{d.hidden=true;document.documentElement.classList.remove('mopen');setTimeout(()=>{if(opener&&opener.isConnected)opener.focus();else{const q=$('vList').hidden?$('back'):$('q');q&&q.focus()}},0);d.style.top='';d.style.height='';$('dlgF').onsubmit=null;$('dlgC').onclick=null;$('dlgX').onclick=null;d.onclick=null;document.removeEventListener('keydown',esc);res(v)};
 const esc=e=>{if(e.key==='Escape')done(null);else if(e.key==='Tab'){const f=[...d.querySelectorAll('input:not([hidden]),button:not([hidden])')];const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}};document.addEventListener('keydown',esc);
 $('dlgF').onsubmit=e=>{e.preventDefault();done(value===null?true:inp.value.trim())};$('dlgC').onclick=()=>done(null);$('dlgX').onclick=()=>done(null);d.onclick=e=>{if(e.target===d)done(null)}})}
 // ---------- list
-const fmtDate=s=>{const d=new Date(s);return isNaN(d)?'':d.toLocaleDateString('nb-NO',{day:'numeric',month:'short',year:'numeric'})};
+const fmtDate=s=>{const d=new Date(s);return isNaN(d)?'':d.toLocaleDateString(T.locale,{day:'numeric',month:'short',year:'numeric'})};
 function renderList(){const q=$('q').value.trim().toLowerCase();const L=files.filter(f=>!q||String(f.name).toLowerCase().includes(q)).sort(sortBy==='name'?(a,b)=>a.name.localeCompare(b.name,'nb'):(a,b)=>String(b.uploadedAt).localeCompare(String(a.uploadedAt)));
 $('sortSel').value=sortBy;
 
-$('lmsg').hidden=L.length>0;if(files.length&&!L.length)$('lmsg').textContent='Ingen treff.';else if(!files.length)$('lmsg').textContent=assets?'Ingen filer ennå. Trykk på Legg til MIDI-fil og velg en eller flere MIDI-filer (.mid) fra telefonen eller datamaskinen. Trykk på spørsmålstegnet øverst for hjelp.':'Ingen filer ennå.';
+$('lmsg').hidden=L.length>0;if(files.length&&!L.length)$('lmsg').textContent=T.noMatch;else if(!files.length)$('lmsg').textContent=assets?T.empty:T.emptyShort;
 const ul=$('files');ul.textContent='';
-for(const f of L){const li=document.createElement('li');const a=document.createElement('a');a.href='#'+f.id;a.innerHTML='<i class="ph ph-music-notes"></i><span><span class="t"></span><small></small></span>';a.querySelector('.t').textContent=f.name;a.querySelector('small').textContent=`${f.trackCount} spor · ${fmtDate(f.uploadedAt)}`;li.append(a);
-if(assets){const m=document.createElement('button');m.className='more';m.setAttribute('aria-label','Mer for '+f.name);m.setAttribute('aria-haspopup','true');m.setAttribute('aria-expanded','false');m.innerHTML='<svg class="dots" width="4" height="20" viewBox="0 0 4 20" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="2"/><circle cx="2" cy="10" r="2"/><circle cx="2" cy="18" r="2"/></svg>';m.onclick=e=>{e.stopPropagation();showMenu(li,f)};li.append(m)}
+for(const f of L){const li=document.createElement('li');const a=document.createElement('a');a.href='#'+f.id;a.innerHTML='<i class="ph ph-music-notes"></i><span><span class="t"></span><small></small></span>';a.querySelector('.t').textContent=f.name;a.querySelector('small').textContent=`${T.nTracks(f.trackCount)} · ${fmtDate(f.uploadedAt)}`;li.append(a);
+if(assets){const m=document.createElement('button');m.className='more';m.setAttribute('aria-label',T.moreFor(f.name));m.setAttribute('aria-haspopup','true');m.setAttribute('aria-expanded','false');m.innerHTML='<svg class="dots" width="4" height="20" viewBox="0 0 4 20" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="2"/><circle cx="2" cy="10" r="2"/><circle cx="2" cy="18" r="2"/></svg>';m.onclick=e=>{e.stopPropagation();showMenu(li,f)};li.append(m)}
 ul.append(li)}}
 let menuBtn=null;function closeMenu(focusBtn){if(openMenu){const b=menuBtn;openMenu.remove();openMenu=null;menuBtn=null;if(b){b.setAttribute('aria-expanded','false');if(focusBtn)b.focus()}}}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&openMenu)closeMenu(true)});
 document.addEventListener('click',closeMenu);
-function showMenu(li,f,btn){btn=btn||li.querySelector('.more');closeMenu();const m=document.createElement('div');m.className='menu';m.innerHTML=(btn.id==='pmore'?'<button type="button" class="hlp"><i class="ph ph-question"></i>Hjelp</button>':'')+'<button type="button" class="inf"><i class="ph ph-info"></i>Info og lisens</button><button type="button" class="rn"><i class="ph ph-pencil-simple"></i>Endre navn</button><button type="button" class="del"><i class="ph ph-trash"></i>Slett</button>';
+function showMenu(li,f,btn){btn=btn||li.querySelector('.more');closeMenu();const m=document.createElement('div');m.className='menu';m.innerHTML=(btn.id==='pmore'?'<button type="button" class="hlp"><i class="ph ph-question"></i>'+T.mHelp+'</button>':'')+'<button type="button" class="inf"><i class="ph ph-info"></i>'+T.mInfo+'</button><button type="button" class="rn"><i class="ph ph-pencil-simple"></i>'+T.mRename+'</button><button type="button" class="del"><i class="ph ph-trash"></i>'+T.mDelete+'</button>';
 {const h=m.querySelector('.hlp');if(h)h.onclick=()=>{closeMenu();openHelp(btn)}}
-m.querySelector('.inf').onclick=async()=>{closeMenu(true);await dialog({title:f.name,text:infoText(f),ok:'Lukk',noCancel:true})};
-m.querySelector('.rn').onclick=async()=>{closeMenu(true);const v=await dialog({title:'Endre navn',value:f.name});if(v&&v!==f.name)await upd(f.id,{name:v})};
-m.querySelector('.del').onclick=async()=>{closeMenu(true);const v=await dialog({title:'Slette fila?',text:`«${f.name}» blir slettet fra denne enheten.`,ok:'Slett',danger:true});if(v){await del(f);if(location.hash.slice(1)===f.id)location.hash=''}};
-m.onclick=e=>e.stopPropagation();m.setAttribute('role','group');m.setAttribute('aria-label','Valg for '+f.name);li.append(m);openMenu=m;menuBtn=btn;btn.setAttribute('aria-expanded','true');m.querySelector('button').focus()}
-function infoText(f){const c=f.credit;let t=`${f.trackCount} spor · lagt til ${fmtDate(f.uploadedAt)}`;if(c){t+='\n\n'+[c.work&&('Verk: '+c.work),c.composer&&('Komponist: '+c.composer),c.edition&&('Utgave: '+c.edition),c.source&&('Kilde: '+c.source),c.license&&('Lisens: '+c.license),c.note].filter(Boolean).join('\n')}else t+='\n\nIngen lisensinformasjon er registrert for denne fila. Filer du laster opp selv, må du ha rett til å bruke.';return t}
+m.querySelector('.inf').onclick=async()=>{closeMenu(true);await dialog({title:f.name,text:infoText(f),ok:T.close,noCancel:true})};
+m.querySelector('.rn').onclick=async()=>{closeMenu(true);const v=await dialog({title:T.mRename,value:f.name});if(v&&v!==f.name)await upd(f.id,{name:v})};
+m.querySelector('.del').onclick=async()=>{closeMenu(true);const v=await dialog({title:T.delTitle,text:T.delText(f.name),ok:T.mDelete,danger:true});if(v){await del(f);if(location.hash.slice(1)===f.id)location.hash=''}};
+m.onclick=e=>e.stopPropagation();m.setAttribute('role','group');m.setAttribute('aria-label',T.optionsFor(f.name));li.append(m);openMenu=m;menuBtn=btn;btn.setAttribute('aria-expanded','true');m.querySelector('button').focus()}
+function infoText(f){const c=f.credit;let t=`${T.nTracks(f.trackCount)} · ${T.addedOn(fmtDate(f.uploadedAt))}`;if(c){const dm=f.demo;t+='\n\n'+[c.work&&(T.work+': '+c.work),c.composer&&(T.composer+': '+c.composer),(dm?T.demoEdition:c.edition)&&(T.edition+': '+(dm?T.demoEdition:c.edition)),c.source&&(T.source+': '+c.source),(dm?T.demoLicense:c.license)&&(T.license+': '+(dm?T.demoLicense:c.license)),c.copyright&&(T.fileNote+': '+c.copyright),dm?T.demoNote:c.note].filter(Boolean).join('\n')}else t+='\n\n'+T.noLicense;return t}
 $('pmore').onclick=e=>{e.stopPropagation();if(openMenu&&menuBtn===$('pmore')){closeMenu(true);return}if(cur)showMenu($('pmore').parentElement,cur,$('pmore'))};
 $('q').oninput=renderList;
 const sysDark=matchMedia('(prefers-color-scheme: dark)');let mode=null;try{const v=localStorage.getItem('mode');if(v==='light'||v==='dark')mode=v}catch(e){}
 const eff=()=>mode||(sysDark.matches?'dark':'light');
 function recolor(){if(!D)return;const P=pal();COL=D.tracks.map((_,i)=>P[i%P.length]);COL.forEach((c,i)=>{const v=$('v'+i),d=$('n'+i);if(v)v.style.setProperty('--tc',c);if(d)d.querySelector('.dot').style.setProperty('--tc',c)})}
-function applyMode(){const cur=eff();document.querySelectorAll('meta[name=theme-color]').forEach(m=>m.content=cur==='dark'?'#2a2928':'#fbfaf8');document.documentElement.setAttribute('data-theme',cur);const next=cur==='dark'?'lys':'mørk';$('mode').innerHTML=`<i class="ph ${cur==='dark'?'ph-moon':'ph-sun'}"></i>`;$('mode').setAttribute('aria-label',`${cur==='dark'?'Mørk':'Lys'} modus. Trykk for ${next} modus`);$('mode').title='Bytt til '+next+' modus';CC=null;recolor();draw()}
+function applyMode(){const cur=eff();document.querySelectorAll('meta[name=theme-color]').forEach(m=>m.content=cur==='dark'?'#2a2928':'#fbfaf8');document.documentElement.setAttribute('data-theme',cur);const next=cur==='dark'?'light':'dark';$('mode').innerHTML=`<i class="ph ${cur==='dark'?'ph-moon':'ph-sun'}"></i>`;$('mode').setAttribute('aria-label',T.modeLabel(cur,next));$('mode').title=T.modeTitle(next);CC=null;recolor();draw()}
 sysDark.addEventListener('change',()=>{if(!mode)applyMode()});
 $('mode').onclick=()=>{mode=eff()==='dark'?'light':'dark';try{localStorage.setItem('mode',mode)}catch(e){}applyMode()};
 $('sortSel').onchange=e=>{sortBy=e.target.value;try{localStorage.setItem('sortBy',sortBy)}catch(e){}renderList()};
-async function upd(id,patch){try{await db.doc('files/'+id).update(patch)}catch(e){toast('Kunne ikke lagre: '+(e.message||e),'err')}}
-async function del(f){try{await db.doc('files/'+f.id).delete();if(f.asset&&assets){try{await assets.delete(f.asset)}catch(e){}}toast('Fila er slettet','ok')}catch(e){toast('Kunne ikke slette: '+(e.message||e),'err')}}
+async function upd(id,patch){try{await db.doc('files/'+id).update(patch)}catch(e){toast(T.saveErr+(e.message||e),'err')}}
+async function del(f){try{await db.doc('files/'+f.id).delete();if(f.asset&&assets){try{await assets.delete(f.asset)}catch(e){}}toast(T.deleted,'ok')}catch(e){toast(T.delErr+(e.message||e),'err')}}
 // ---------- upload / parse
 $('upBtn').onclick=()=>$('upIn').click();
-const APP_VERSION='1.15 (22.12.2026)';$('ver').textContent=APP_VERSION;
+const APP_VERSION='1.16 (22.12.2026)';$('ver').textContent=APP_VERSION;
 let helpFrom=null;function openHelp(from){helpFrom=from||$('helpBtn');const d=$('help');if(typeof d.showModal==='function')d.showModal();else d.setAttribute('open','');document.documentElement.classList.add('mopen');$('helpT').focus()}
 $('helpBtn').onclick=()=>openHelp($('helpBtn'));
 $('helpX').onclick=()=>$('help').close();
 $('help').addEventListener('click',e=>{if(e.target===$('help'))$('help').close()});
 $('help').addEventListener('close',()=>{document.documentElement.classList.remove('mopen');const f=helpFrom&&helpFrom.offsetParent?helpFrom:null;if(f)f.focus()});
 $('upIn').onchange=async e=>{const list=[...e.target.files];e.target.value='';if(!list.length)return;
-const ok=[],bad=[];if(list.length>1)toast('Lagrer '+list.length+' filer …');else toast('Lagrer …');
+const ok=[],bad=[];if(list.length>1)toast(T.savingN(list.length));else toast(T.saving);
 for(const file of list){try{if(file.size>8e6)throw new Error('For stor');const buf=await file.arrayBuffer();const data=parseMidi(buf);if(!data.tracks.length)throw new Error('Fant ingen noter');if(data.tracks.reduce((a,t)=>a+t.notes.length,0)>200000)throw new Error('For mange noter');
-const name=file.name.replace(/\.midi?$/i,'').trim()||file.name;const cr=copyrightOf(buf);await saveData(data,name,cr?{credit:{note:'Merknad i fila: '+cr}}:{});ok.push(name)}
+const name=file.name.replace(/\.midi?$/i,'').trim()||file.name;const cr=copyrightOf(buf);await saveData(data,name,cr?{credit:{copyright:cr}}:{});ok.push(name)}
 catch(err){bad.push(file.name)}}
 persist();
-if(ok.length&&!bad.length)toast(ok.length===1?'«'+ok[0]+'» er lagret på denne enheten':ok.length+' filer er lagret på denne enheten','ok');
-else if(ok.length)toast((ok.length===1?'1 fil':ok.length+' filer')+' lagret. Kunne ikke lese: '+bad.join(', '));
-else toast(bad.length===1?'Kunne ikke lese fila «'+bad[0]+'». Er det en MIDI-fil?':'Kunne ikke lese filene: '+bad.join(', '),'err')};
+if(ok.length&&!bad.length)toast(ok.length===1?T.savedOne(ok[0]):T.savedN(ok.length),'ok');
+else if(ok.length)toast(T.partial(ok.length,bad.join(', ')));
+else toast(bad.length===1?T.readErrOne(bad[0]):T.readErrN(bad.join(', ')),'err')};
 async function saveData(data,name,extra){const up=await assets.upload(new Blob([JSON.stringify(data)],{type:'application/json'}));
 const id='f'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 try{await db.doc('files/'+id).set({id,name,uploadedAt:new Date().toISOString(),trackCount:data.tracks.length,asset:up.id,trackNames:data.tracks.map(t=>t.name),...extra})}catch(e){assets.delete(up.id).catch(()=>{});throw e}return id}
 // copyright notice (meta FF 02) if the file has one
 function copyrightOf(buf){try{const a=new Uint8Array(buf);for(let i=0;i<a.length-3;i++){if(a[i]===0xFF&&a[i+1]===0x02){let n=0,j=i+2;for(let k=0;k<4;k++){const c=a[j++];n=(n<<7)|(c&127);if(!(c&128))break}if(n<1||n>400||j+n>a.length)continue;const t=new TextDecoder().decode(a.subarray(j,j+n)).replace(/[\u0000-\u001f]/g,' ').trim();if(t&&/[a-z0-9]/i.test(t))return t}}}catch(e){}return''}
-const NB={'soprano':'Sopran','alto':'Alt','tenor':'Tenor','bass':'Bass','i':'1','ii':'2'};
+const NB={...T.voices,'i':'1','ii':'2'};
 async function seedDemo(){let done=true;try{done=localStorage.getItem('demoSeeded')==='1'}catch(e){}if(done)return;
 try{const r=await fetch('demo/lotti-crucifixus-a-8.mid');if(!r.ok)return;const data=parseMidi(await r.arrayBuffer());
 data.tracks.forEach(t=>{t.name=t.name.split(/\s+/).map(w=>NB[w.toLowerCase()]||w).join(' ')});
-await saveData(data,'Lotti – Crucifixus a 8 (demo)',{demo:true,credit:{work:'Crucifixus a 8 (SSAATTBB)',composer:'Antonio Lotti (1667–1740)',edition:'Fri utgave fra Choral Public Domain Library (CPDL)',license:'CPDL-lisensen. Fritt å kopiere, dele og fremføre.',source:'cpdl.org/wiki/index.php/Crucifixus_a_8_(Antonio_Lotti)',note:'Demospor. Du kan slette det; det kommer ikke tilbake.'}});
+await saveData(data,'Lotti – Crucifixus a 8 (demo)',{demo:true,credit:{work:'Crucifixus a 8 (SSAATTBB)',composer:'Antonio Lotti (1667–1740)',source:'cpdl.org/wiki/index.php/Crucifixus_a_8_(Antonio_Lotti)'}});
 try{localStorage.setItem('demoSeeded','1')}catch(e){}}catch(e){}}
 function parseMidi(buf){const M=window.Midi&&(window.Midi.Midi||window.Midi);if(!M)throw new Error('MIDI-leseren er ikke lastet');const m=new M(buf);const ppq=m.header.ppq;if(!(ppq>0))throw new Error('Ugyldig MIDI-fil');
-const tracks=[];let end=0,carry='';m.tracks.forEach((t,i)=>{const nm=(t.name||'').trim();if(!t.notes.length){if(nm)carry=nm;return}if(t.channel===9)return;if(!nm&&carry)t.name=carry;carry='';const notes=t.notes.map(n=>[+(n.ticks/ppq).toFixed(4),+(n.durationTicks/ppq).toFixed(4),n.midi,Math.round(n.velocity*127)]);notes.sort((a,b)=>a[0]-b[0]);notes.forEach(n=>end=Math.max(end,n[0]+n[1]));tracks.push({name:(t.name||'').trim()||`Spor ${tracks.length+1}`,notes})});
+const tracks=[];let end=0,carry='';m.tracks.forEach((t,i)=>{const nm=(t.name||'').trim();if(!t.notes.length){if(nm)carry=nm;return}if(t.channel===9)return;if(!nm&&carry)t.name=carry;carry='';const notes=t.notes.map(n=>[+(n.ticks/ppq).toFixed(4),+(n.durationTicks/ppq).toFixed(4),n.midi,Math.round(n.velocity*127)]);notes.sort((a,b)=>a[0]-b[0]);notes.forEach(n=>end=Math.max(end,n[0]+n[1]));tracks.push({name:(t.name||'').trim()||T.trackN(tracks.length+1),notes})});
 let tempos=m.header.tempos.filter(t=>Number.isFinite(t.bpm)&&t.bpm>=5&&t.bpm<=600).map(t=>[t.ticks/ppq,+t.bpm.toFixed(2)]).sort((a,b)=>a[0]-b[0]);if(!tempos.length||tempos[0][0]>0)tempos.unshift([0,tempos[0]?tempos[0][1]:120]);
 const ts=m.header.timeSignatures.filter(t=>t.timeSignature[0]>0&&t.timeSignature[1]>0).map(t=>[t.ticks/ppq,t.timeSignature[0],t.timeSignature[1]]).sort((a,b)=>a[0]-b[0]);if(!ts.length||ts[0][0]>0)ts.unshift([0,4,4]);
 const bars=[];let b=0,k=0;while((b<end-1e-6||!bars.length)&&bars.length<20000){while(k+1<ts.length&&ts[k+1][0]<=b+1e-6)k++;bars.push(+b.toFixed(4));b+=ts[k][1]*4/ts[k][2]}
@@ -291,19 +352,19 @@ const localAssets={upload:async blob=>{const id='a'+Date.now().toString(36)+Math
 async function persist(){try{if(navigator.storage&&navigator.storage.persist&&!(await navigator.storage.persisted()))await navigator.storage.persist()}catch(e){}}
 // ---------- data
 (async()=>{db=localDb;assets=localAssets;$('upBtn').hidden=false;persist();
-if(!window.indexedDB){$('lmsg').textContent='Denne nettleseren kan ikke lagre filer. Prøv Safari eller Chrome.';return}
+if(!window.indexedDB){$('lmsg').textContent=T.noIDB;return}
 await seedDemo();
-const to=setTimeout(()=>{if(!files.length)$('lmsg').textContent='Fillista svarer ikke. Prøv å laste siden på nytt.'},10000);
-db.collection('files').onSnapshot(snap=>{clearTimeout(to);files=snap.docs.map(d=>({...d.data(),id:d.data().id||d.id}));renderList();route()},err=>{clearTimeout(to);$('lmsg').textContent='Kunne ikke hente filene: '+(err.message||err)})})();
+const to=setTimeout(()=>{if(!files.length)$('lmsg').textContent=T.listTimeout},10000);
+db.collection('files').onSnapshot(snap=>{clearTimeout(to);files=snap.docs.map(d=>({...d.data(),id:d.data().id||d.id}));renderList();route()},err=>{clearTimeout(to);$('lmsg').textContent=T.fetchErr+(err.message||err)})})();
 // ---------- routing
 let cur=null;const cache={};
 function route(){const id=location.hash.slice(1);const f=id&&files.find(x=>x.id===id);
-if(!f){if(id&&!files.length)return;stop();cur=null;document.documentElement.style.scrollPaddingTop='';document.title='ChoirMIDI – midispiller for korsangere';$('vPlay').hidden=true;$('vList').hidden=false;$('pmain').hidden=true;$('lmain').hidden=false;return}
+if(!f){if(id&&!files.length)return;stop();cur=null;document.documentElement.style.scrollPaddingTop='';document.title=T.title;$('vPlay').hidden=true;$('vList').hidden=false;$('pmain').hidden=true;$('lmain').hidden=false;return}
 $('vList').hidden=true;$('vPlay').hidden=false;$('pmain').hidden=false;$('lmain').hidden=true;requestAnimationFrame(()=>document.documentElement.style.scrollPaddingTop=(document.querySelector('#vPlay .top').offsetHeight+document.querySelector('.player').offsetHeight+12)+'px');$('ptitle').textContent=f.name;$('ptitle').title=f.name;document.title=f.name;
 if(cur&&cur.id===f.id){cur=f;names();return}cur=f;load(f)}
 addEventListener('hashchange',route);
 $('back').onclick=()=>{location.hash='';};
-async function load(f){try{const d=cache[f.asset]||(cache[f.asset]=await assets.read(f.asset));if(cur&&cur.id===f.id)setup(d)}catch(e){toast('Kunne ikke åpne fila','err')}}
+async function load(f){try{const d=cache[f.asset]||(cache[f.asset]=await assets.read(f.asset));if(cur&&cur.id===f.id)setup(d)}catch(e){toast(T.openErr,'err')}}
 
 // ---------- player
 let D=null,NAMES=[],COL=[],st=[],hl=new Set(),ctx=null,master=null,gains=[],playing=false,startCtx=0,startBeat=0,beat=0,timer=null,nextIdx=[],loopFrom=0,active=[],TEMPO=100,BASE=100,loopOn=false,LO=40,HI=80,DYN=null;
@@ -312,18 +373,18 @@ function setup(d){stop();D=d;beat=0;hl.clear();COL=D.tracks.map((_,i)=>pal()[i%p
 let lo=127,hi=0;D.tracks.forEach(t=>t.notes.forEach(n=>{lo=Math.min(lo,n[2]);hi=Math.max(hi,n[2])}));LO=lo-2;HI=hi+2;
 DYN=null;if(D.dyn){DYN={};for(const k in D.dyn.pts)DYN[k]=D.dyn.pts[k]}
 BASE=D.tempos[0][1];setTempo(Math.round(BASE),'x',true);
-const nb=D.bars.length;tl.setAttribute('aria-valuemax',nb);$('pos').textContent='';$('bar').max=nb;$('barEnd').max=nb;$('bar').value=1;$('barEnd').value=nb;$('posOf').textContent='takt av '+nb;loopFrom=0;
+const nb=D.bars.length;tl.setAttribute('aria-valuemax',nb);$('pos').textContent='';$('bar').max=nb;$('barEnd').max=nb;$('bar').value=1;$('barEnd').value=nb;$('posOf').textContent=T.barOf(nb);loopFrom=0;
 names();buildMix();buildGains();ui()}
-function buildMix(){$('mix').innerHTML=D.tracks.map((_,i)=>`<div class="tr" id="c${i}"><button type="button" class="nm" id="n${i}" title="Endre navn"><span class="dot" style="--tc:${COL[i]}"></span><span></span></button><div class="vol"><input type="range" id="v${i}" min="0" max="100" value="80" style="--tc:${COL[i]}"><output id="p${i}">80 %</output></div><button type="button" id="m${i}" aria-pressed="false" title="Demp"><i class="ph ph-speaker-simple-slash"></i></button><button type="button" id="s${i}" aria-pressed="false" title="Solo"><i class="ph ph-headphones"></i></button><button type="button" id="h${i}" aria-pressed="false" title="Fremhev"><i class="ph ph-star"></i></button></div>`).join('');
-names();D.tracks.forEach((_,i)=>{$('n'+i).lastChild.textContent=NAMES[i];$('v'+i).setAttribute('aria-label','Volum '+NAMES[i]);for(const[k,l]of[['m','Demp'],['s','Solo'],['h','Fremhev']])$(k+i).setAttribute('aria-label',l+' '+NAMES[i]);
-$('n'+i).onclick=async()=>{const v=await dialog({title:'Endre navn på spor',value:NAMES[i]});if(!v||v===NAMES[i])return;const tn=D.tracks.map((t,j)=>(cur.trackNames&&cur.trackNames[j])||t.name);tn[i]=v;NAMES[i]=v;$('n'+i).lastChild.textContent=v;await upd(cur.id,{trackNames:tn})};
+function buildMix(){$('mix').innerHTML=D.tracks.map((_,i)=>`<div class="tr" id="c${i}"><button type="button" class="nm" id="n${i}" title="${T.mRename}"><span class="dot" style="--tc:${COL[i]}"></span><span></span></button><div class="vol"><input type="range" id="v${i}" min="0" max="100" value="80" style="--tc:${COL[i]}"><output id="p${i}">${T.pct(80)}</output></div><button type="button" id="m${i}" aria-pressed="false" title="${T.mute}"><i class="ph ph-speaker-simple-slash"></i></button><button type="button" id="s${i}" aria-pressed="false" title="${T.solo}"><i class="ph ph-headphones"></i></button><button type="button" id="h${i}" aria-pressed="false" title="${T.highlight}"><i class="ph ph-star"></i></button></div>`).join('');
+names();D.tracks.forEach((_,i)=>{$('n'+i).lastChild.textContent=NAMES[i];$('v'+i).setAttribute('aria-label',T.volume+' '+NAMES[i]);for(const[k,l]of[['m',T.mute],['s',T.solo],['h',T.highlight]])$(k+i).setAttribute('aria-label',l+' '+NAMES[i]);
+$('n'+i).onclick=async()=>{const v=await dialog({title:T.renameTrack,value:NAMES[i]});if(!v||v===NAMES[i])return;const tn=D.tracks.map((t,j)=>(cur.trackNames&&cur.trackNames[j])||t.name);tn[i]=v;NAMES[i]=v;$('n'+i).lastChild.textContent=v;await upd(cur.id,{trackNames:tn})};
 $('s'+i).onclick=()=>{st[i].s=!st[i].s;ui()};$('m'+i).onclick=()=>{st[i].m=!st[i].m;ui()};$('h'+i).onclick=()=>{hl.has(i)?hl.delete(i):hl.add(i);ui()};
 $('v'+i).oninput=e=>{const nv=e.target.value/100;st.forEach((x,j)=>{if(j!==i&&!x.m)x.v=lvl(j)});st.forEach(x=>x.s=false);hl.clear();st[i].m=false;st[i].v=nv;ui()}})}
 $('reset').onclick=()=>{st.forEach(x=>{x.v=.8;x.m=false;x.s=false});hl.clear();ui()};
 function audible(i){const any=st.some(x=>x.s);return any?st[i].s:!st[i].m}
 function lvl(i){return audible(i)?(!hl.size?st[i].v:hl.has(i)?1:st[i].v*.15):0}
 function ui(){if(!D)return;st.forEach((x,i)=>{for(const[k,on]of[['s',x.s],['m',x.m],['h',hl.has(i)]]){$(k+i).classList.toggle('on',on);$(k+i).setAttribute('aria-pressed',on)}$('h'+i).querySelector('i').className=(hl.has(i)?'ph-fill':'ph')+' ph-star';$('c'+i).classList.toggle('off',!audible(i));$('c'+i).classList.toggle('hl',hl.has(i));
-const L=lvl(i),r=$('v'+i);r.value=Math.round(L*100);r.style.setProperty('--e',L*100+'%');$('p'+i).textContent=Math.round(L*100)+' %'});setGains();draw()}
+const L=lvl(i),r=$('v'+i);r.value=Math.round(L*100);r.style.setProperty('--e',L*100+'%');$('p'+i).textContent=T.pct(Math.round(L*100))});setGains();draw()}
 // tempo map
 function rateAt(b){let k=0;while(k+1<D.tempos.length&&D.tempos[k+1][0]<=b+1e-9)k++;return D.tempos[k][1]*TEMPO/BASE}
 function nextCut(b){for(const t of D.tempos)if(t[0]>b+1e-9)return t[0];return 1e12}
@@ -359,7 +420,7 @@ function anim(){if(!playing)return;beat=beatAfter(startBeat,Math.max(0,ctx.curre
 function silence(){active.forEach(x=>{try{if(x.gain){x.gain.cancelScheduledValues(0);x.gain.setTargetAtTime(0,ctx.currentTime,.01)}else x.stop(ctx.currentTime+.05)}catch(e){}});active=[]}
 function stop(){clearInterval(timer);cancelAnimationFrame(animId);if(ctx)silence();playing=false;setPlay(false)}
 function seek(b){const was=playing;stop();beat=Math.max(0,Math.min(b,D.end-.01));draw();if(was)start()}
-function setPlay(p){$('play').innerHTML=`<i class="ph-fill ph-${p?'pause':'play'}"></i>`;$('play').setAttribute('aria-label',p?'Pause':'Spill')}
+function setPlay(p){$('play').innerHTML=`<i class="ph-fill ph-${p?'pause':'play'}"></i>`;$('play').setAttribute('aria-label',p?T.pause:T.play)}
 $('play').onclick=()=>playing?stop():start();
 $('stop').onclick=()=>D&&seek(loopFrom);
 $('bar').onchange=()=>{rng('a');if(hasSel())setLoop(true);seek(loopFrom)};$('barEnd').onchange=()=>{rng('z');if(hasSel())setLoop(true);if(loopOn&&(beat>=loopEnd()||beat<loopFrom))seek(loopFrom)};
@@ -380,7 +441,7 @@ D.bars.forEach((b,k)=>{const x=X(b);if(x<-40||x>w+40)return;c.fillStyle='rgba(12
 const lo=beat-w/2/PPB-8,hi=beat+w/2/PPB+1;
 D.tracks.forEach((tr,i)=>{c.globalAlpha=audible(i)?(hl.size&&!hl.has(i)?.45:.9):.12;for(const n of tr.notes){if(n[0]>hi)break;if(n[0]+n[1]<lo)continue;const y=h-6-(n[2]-LO)/(HI-LO)*(h-top-10),x0=X(n[0])+1,wd=Math.max(2,n[1]*PPB-2);c.fillStyle=COL[i];c.beginPath();c.roundRect?c.roundRect(x0,y-2,wd,4,1):c.rect(x0,y-2,wd,4);c.fill()}c.shadowBlur=0});c.globalAlpha=1;
 if(SEL){c.fillStyle=CC.selc;const wa=grab==='a'?6:3,wz=grab==='z'?6:3;c.fillRect(X(loopFrom)-(wa-3)/2,0,wa,h);c.fillRect(X(loopEnd())-3-(wz-3)/2,0,wz,h)}
-const bn=barOf(beat);if($('pos').textContent!==String(bn)){$('pos').textContent=bn;tl.setAttribute('aria-valuenow',bn);tl.setAttribute('aria-valuetext','Takt '+bn+' av '+D.bars.length)}}
+const bn=barOf(beat);if($('pos').textContent!==String(bn)){$('pos').textContent=bn;tl.setAttribute('aria-valuenow',bn);tl.setAttribute('aria-valuetext',T.barValue(bn,D.bars.length))}}
 const clampB=b=>Math.max(0,Math.min(D.end-.01,b));
 const bAt=x=>{const r=tl.getBoundingClientRect();return clampB(beat+(x-r.left-r.width/2)/PPB)};
 function setSel(b1,b2){$('bar').value=barOf(Math.min(b1,b2));$('barEnd').value=barOf(Math.max(b1,b2));rng('a');if(!loopOn)setLoop(true)}
@@ -407,7 +468,7 @@ document.addEventListener('keydown',e=>{if(e.key!==' '||!D||$('vPlay').hidden||e
 tl.addEventListener('keydown',e=>{if(!D)return;const n=barOf(beat),N=D.bars.length;let t=null;if(e.key==='ArrowRight'||e.key==='ArrowUp')t=n+1;else if(e.key==='ArrowLeft'||e.key==='ArrowDown')t=(beat-D.bars[n-1]>.25)?n:n-1;else if(e.key==='PageUp')t=n+4;else if(e.key==='PageDown')t=n-4;else if(e.key==='Home')t=1;else if(e.key==='End')t=N;else if(e.key===' '||e.key==='Enter'){e.preventDefault();playing?stop():start();return}if(t===null)return;e.preventDefault();seek(D.bars[Math.max(1,Math.min(N,t))-1])});
 new ResizeObserver(draw).observe(cv);
 renderList();applyMode();
-const ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);const standalone=navigator.standalone||matchMedia('(display-mode: standalone)').matches;const android=/Android/.test(navigator.userAgent);if(!standalone&&(ios||android)){$('tip').innerHTML='<i class="ph-fill ph-info"></i><span>'+(ios?'Legg ChoirMIDI på Hjem-skjermen så filene dine blir liggende: trykk på Del-knappen <i class="ph ph-export"></i> i Safari og velg «Legg til på Hjem-skjerm».':'Installer ChoirMIDI så filene dine blir liggende: trykk på menyen <i class="ph ph-dots-three-vertical"></i> i Chrome og velg «Installer app» eller «Legg til på startskjermen».')+'</span><button type="button" class="x" id="tipX" aria-label="Lukk tipset"><i class="ph ph-x"></i></button>';let closed=false;try{closed=localStorage.getItem('tipClosed')==='1'}catch(e){}if(!closed){$('tip').hidden=false;document.body.classList.add('hastip');const setH=()=>document.body.style.setProperty('--tipH',$('tip').offsetHeight+'px');setH();try{new ResizeObserver(setH).observe($('tip'))}catch(e){addEventListener('resize',setH)}}$('tipX').onclick=()=>{$('tip').hidden=true;document.body.classList.remove('hastip');try{localStorage.setItem('tipClosed','1')}catch(e){}}}
+const ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);const standalone=navigator.standalone||matchMedia('(display-mode: standalone)').matches;const android=/Android/.test(navigator.userAgent);if(!standalone&&(ios||android)){$('tip').innerHTML='<i class="ph-fill ph-info"></i><span>'+(ios?T.tipIos:T.tipAndroid)+'</span><button type="button" class="x" id="tipX" aria-label="'+T.closeTip+'"><i class="ph ph-x"></i></button>';let closed=false;try{closed=localStorage.getItem('tipClosed')==='1'}catch(e){}if(!closed){$('tip').hidden=false;document.body.classList.add('hastip');const setH=()=>document.body.style.setProperty('--tipH',$('tip').offsetHeight+'px');setH();try{new ResizeObserver(setH).observe($('tip'))}catch(e){addEventListener('resize',setH)}}$('tipX').onclick=()=>{$('tip').hidden=true;document.body.classList.remove('hastip');try{localStorage.setItem('tipClosed','1')}catch(e){}}}
 if('serviceWorker' in navigator&&window.top===window.self)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 }
 </script>
