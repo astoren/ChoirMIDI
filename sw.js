@@ -1,5 +1,5 @@
 // ChoirMIDI – gjør appen tilgjengelig uten nett. Øk VERSION når filene endres.
-const VERSION = 'choirmidi-v9';
+const VERSION = 'choirmidi-v10';
 const FILES = [
   './', 'index.html', 'manifest.webmanifest',
   'vendor/Midi.js', 'vendor/fonts/fonts.css',
