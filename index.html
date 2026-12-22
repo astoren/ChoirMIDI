@@ -77,14 +77,14 @@ h1.logo{font-size:24px;line-height:1;display:flex;align-items:baseline;color:lig
 .set i{font-size:20px}
 .set .tempo{width:100%}.set .tempo input[type=range]{flex:1;width:auto}
 .set input[type=number],.set select{height:44px;min-height:44px;line-height:normal;border:1px solid var(--bd);border-radius:10px;background:var(--card);padding:0 8px;font-size:16px;color:var(--ink)}
-.set input[type=number]{width:3.4em;text-align:right;font-variant-numeric:tabular-nums;padding-right:10px}.set input[type=number]::-webkit-inner-spin-button,.set input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}.set input[type=number]{-moz-appearance:textfield;appearance:textfield}
+.set input[type=number]{width:3.4em;text-align:center;font-variant-numeric:tabular-nums;padding:0 6px}.set input[type=number]::-webkit-inner-spin-button,.set input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}.set input[type=number]{-moz-appearance:textfield;appearance:textfield}
 #tempo{-webkit-appearance:none;appearance:none;height:44px;background:transparent;margin:0;cursor:pointer;--e:20%;--c:var(--acc);--hot:transparent;--halo:transparent}#tempo::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(var(--c),var(--c)) 0 0/var(--e) 100% no-repeat,var(--trk);box-shadow:none}#tempo::-moz-range-track{height:6px;border-radius:3px;background:linear-gradient(var(--c),var(--c)) 0 0/var(--e) 100% no-repeat,var(--trk);box-shadow:none}#tempo::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:26px;margin-top:-10px;border-radius:5px;background:var(--thumb);border:1px solid var(--bd);box-shadow:none}#tempo::-moz-range-thumb{width:12px;height:24px;border-radius:5px;background:var(--thumb);border:1px solid var(--bd);box-shadow:none}.row3{display:flex;gap:14px;align-items:center;flex-wrap:nowrap;width:100%}.row3 label:last-child{margin-left:auto}
 .on{background:var(--onb)!important;color:var(--oni)!important;border-color:var(--onb)!important}
 .mh{display:flex;align-items:center;justify-content:space-between;padding-top:14px}.mhh{font-size:15px;color:var(--mut);font-weight:600;margin:0}
 #reset{display:inline-flex;gap:6px;padding:0 14px;font-size:15px}#reset i{font-size:18px}
 .mix{padding-block:0 24px}
 .tr{display:grid;grid-template-columns:7.5em minmax(0,1fr) 44px 44px 44px;gap:8px;align-items:center;padding-block:8px;border-bottom:1px solid var(--line)}
-.tr .nm{all:unset;cursor:pointer;font-weight:600;display:flex;align-items:center;gap:8px;white-space:nowrap;overflow:hidden;min-height:44px}.tr .nm>span:last-child{overflow:hidden;text-overflow:ellipsis;min-width:0}
+.tr .nm{all:unset;cursor:pointer;font-weight:400;display:flex;align-items:center;gap:8px;white-space:nowrap;overflow:hidden;min-height:44px}.tr .nm>span:last-child{overflow:hidden;text-overflow:ellipsis;min-width:0}
 .tr .nm span:last-child{overflow:hidden;text-overflow:ellipsis}
 .tr .nm:focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-radius:6px}
 .tr .dot{width:9px;height:9px;border-radius:50%;flex:none;background:var(--tc)}
@@ -102,6 +102,7 @@ h1.logo{font-size:24px;line-height:1;display:flex;align-items:baseline;color:lig
 .hint{color:var(--mut);font-size:14px;margin:0 0 32px}
 @media(max-width:360px){.row3{gap:8px}.set label,.set .tempo{gap:5px}.tr{grid-template-columns:minmax(0,1fr) 44px 44px 44px!important;gap:2px 6px!important}.tr .nm{grid-column:1/-1;min-height:32px}.tp{gap:6px}}
 @media(max-width:480px){.vol output{display:none}.vol{grid-template-columns:1fr}.tr{grid-template-columns:5.6em minmax(0,1fr) 44px 44px 44px;gap:6px}.tr .nm{font-size:15px}h1{font-size:20px}}
+.set select,.sort select{-webkit-appearance:none;appearance:none;padding:0 36px 0 12px;background-color:var(--card);background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 19px) 50%,calc(100% - 14px) 50%;background-size:5px 5px;background-repeat:no-repeat;cursor:pointer}
 #self{color:light-dark(rgba(0,0,0,.08),rgba(255,255,255,.08))}#selc{color:light-dark(#a8781a,#c8952c)}
 </style></head><body>
 <section id="vList">
