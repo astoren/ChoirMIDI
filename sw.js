@@ -1,5 +1,5 @@
 // ChoirMIDI – gjør appen tilgjengelig uten nett. Øk VERSION når filene endres.
-const VERSION = 'choirmidi-v17';
+const VERSION = 'choirmidi-v18';
 const FILES = [
   './', 'index.html', 'manifest.webmanifest',
   'vendor/Midi.js', 'vendor/fonts/fonts.css',
@@ -8,7 +8,7 @@ const FILES = [
   'vendor/fonts/gelasio-latin-400-normal.woff2', 'vendor/fonts/arimo-latin-700-normal.woff2',
   'vendor/phosphor/regular/style.css', 'vendor/phosphor/regular/Phosphor.woff2',
   'vendor/phosphor/fill/style.css', 'vendor/phosphor/fill/Phosphor-Fill.woff2',
-  'demo/lotti-crucifixus-a-8.mid', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'
+  'demo/lotti-crucifixus-a-8.mid', 'demo/syng-hjerte.bin', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'
 ];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));

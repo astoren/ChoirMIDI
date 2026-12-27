@@ -56,6 +56,8 @@ Appen viser selv et tips om dette når den åpnes i nettleseren på en telefon.
 - MIDI-leseren `vendor/Midi.js` (@tonejs/midi): MIT-lisens
 - Besøkstelling `vendor/goatcounter/count.js` (GoatCounter): ISC-lisens. Teller besøk uten informasjonskapsler; sender bare adressen uten #, en fast tittel («ChoirMIDI»), henvisende side og skjermstørrelse. Filnavn og filer sendes aldri. Telling skjer ikke i forhåndsvisning (iframe) eller på localhost.
 - Ikonene `vendor/phosphor` (Phosphor Icons): MIT-lisens
+- Notetegnene i notevisningen (nøkler, fortegn, notehode) er omriss fra Bravura, Steinberg Media Technologies: SIL Open Font License 1.1
 - Demosporet `demo/lotti-crucifixus-a-8.mid`: Antonio Lotti (1667–1740), Crucifixus a 8. Fri utgave fra Choral Public Domain Library (cpdl.org) under CPDL-lisensen.
+- Demosporet `demo/syng-hjerte.bin`: Syng hjerte, syng en aftensang. Norsk folketone fra Hemne etter Magnhild Gravdal, arr. Håvard Gravdal (2022), tekst Hans Adolph Brorson. Gjengitt med tillatelse fra Håvard Gravdal. Vernet av opphavsrett, skal ikke gjenbrukes utenfor appen.
 - Skriftene Inter, Gelasio og Arimo `vendor/fonts`: SIL Open Font License 1.1
 - Logoen `icons/logo-light.svg`: ChoirMIDI
