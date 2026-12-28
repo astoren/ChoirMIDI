@@ -319,7 +319,7 @@ async function upd(id,patch){try{await db.doc('files/'+id).update(patch)}catch(e
 async function del(f){try{await db.doc('files/'+f.id).delete();if(f.asset&&assets){try{await assets.delete(f.asset)}catch(e){}}toast(T.deleted,'ok')}catch(e){toast(T.delErr+(e.message||e),'err')}}
 // ---------- upload / parse
 $('upBtn').onclick=()=>$('upIn').click();
-const APP_VERSION='1.19 (27.12.2026)';$('ver').textContent=APP_VERSION;
+const APP_VERSION='1.20 (28.12.2026)';$('ver').textContent=APP_VERSION;
 let helpFrom=null;function openHelp(from){helpFrom=from||$('helpBtn');const d=$('help');if(typeof d.showModal==='function')d.showModal();else d.setAttribute('open','');document.documentElement.classList.add('mopen');$('helpT').focus()}
 $('helpBtn').onclick=()=>openHelp($('helpBtn'));
 $('helpX').onclick=()=>$('help').close();
@@ -494,7 +494,7 @@ const staff=(a,b)=>{c.fillStyle=ink;c.globalAlpha=.3;for(const l of STF)c.fillRe
 const SEL=loopOn||hasSel();if(SEL){c.fillStyle=CC.self;c.fillRect(X(loopFrom)-off,0,(loopEnd()-loopFrom)*PPB,h)}
 staff(Math.max(0,X(0)-off),Math.min(w,X(D.end)-off));
 c.font='600 12px Inter,system-ui,sans-serif';c.textBaseline='top';
-D.bars.forEach((b,k)=>{const x=X(b)-off;if(x<-40||x>w+40)return;c.fillStyle=ink;c.globalAlpha=.3;c.fillRect(Math.round(x),yT,1,yB-yT);c.globalAlpha=1;c.fillStyle=CC.mut;c.fillText(k+1,x+3,6)});{const x=Math.round(X(D.end)-off);c.globalAlpha=.6;c.fillStyle=ink;c.fillRect(x-6,yT,1,yB-yT);c.fillRect(x-3,yT,3,yB-yT);c.globalAlpha=1}
+D.bars.forEach((b,k)=>{const x=X(b)-off;if(x<-40||x>w+40)return;if(k){c.fillStyle=ink;c.globalAlpha=.3;c.fillRect(Math.round(x),yT,1,yB-yT)}c.globalAlpha=1;c.fillStyle=CC.mut;c.fillText(k+1,x+3,6)});{const x=Math.round(X(D.end)-off);c.globalAlpha=.6;c.fillStyle=ink;c.fillRect(x-6,yT,1,yB-yT);c.fillRect(x-3,yT,3,yB-yT);c.globalAlpha=1}
 c.fillStyle=ink;for(const k of LAY.keys.slice(1))keySig(c,k[1],X(k[0])-off-(Math.abs(k[1])*.85+.3)*sp,sp,Y);
 const lo=beat-w/2/PPB-8,hi=beat+w/2/PPB+1,H=sp*.54,R=H/2;
 const pill=(x,y,l,r)=>{c.beginPath();c.roundRect?c.roundRect(x,y-r,l,r*2,r):c.rect(x,y-r,l,r*2)};
@@ -506,9 +506,9 @@ const tone=(n,o,i,a,x)=>{const z=o.sm?.75:1,r=R*z,l=Math.max(r*2,X(n[0]+n[1])-x-
 c.fillStyle=CC.bg;each((n,o,i,a,x)=>{const r=R*(o.sm?.75:1);pill(x-1.25,Y(o.st)+.5,Math.max(r*2,X(n[0]+n[1])-x-2)+2.5,r+1.25);c.fill()});const later=[];each((...v)=>{if(v[1].col)later.push(v);else tone(...v)});later.sort((p,q)=>p[1].col-q[1].col).forEach(v=>tone(...v));
 each((n,o,i,a)=>{if(o.acc===null)return;c.globalAlpha=a;c.fillStyle=COL[i];glyph(c,ACC[o.acc]||'nat',X(n[0])-sp*(.98+o.ac*.9),Y(o.st)+.5,sp*AS,CC.bg)});c.globalAlpha=1;
 if(SEL){c.fillStyle=CC.selc;const wa=grab==='a'?6:3,wz=grab==='z'?6:3;c.fillRect(X(loopFrom)-off-(wa-3)/2,0,wa,h);c.fillRect(X(loopEnd())-off-3-(wz-3)/2,0,wz,h)}
-// fast felt med nøkler og faste fortegn
-const f=keyAt(beat)[1],kx=12+sp*2.7*CS+sp*.3,gw=Math.round(kx+Math.abs(f)*sp*.85+(f?sp*.45:sp*.2));c.fillStyle=CC.bg;const g=c.createLinearGradient(gw,0,gw+12,0);g.addColorStop(0,CC.bg);g.addColorStop(1,CC.bg0);c.fillRect(0,0,gw,h);c.fillStyle=g;c.fillRect(gw,0,12,h);staff(8,gw);{const q=c.createLinearGradient(gw,0,gw+12,0);q.addColorStop(0,ink);q.addColorStop(1,ink.replace(/^rgb\((.*)\)$/,'rgba($1,0)'));c.fillStyle=q;c.globalAlpha=.3;for(const l of STF)c.fillRect(gw,Math.round(Y(l)),12,1);c.globalAlpha=1}c.fillStyle=ink;c.globalAlpha=.3;c.fillRect(8,yT,1,yB-yT+1);c.globalAlpha=1;
-glyph(c,'g',12,Y(32)+.5,sp*CS);glyph(c,'f',12,Y(24)+.5,sp*CS);keySig(c,f,kx,sp,Y)}
+// nøkler og faste fortegn: står inntil første takt, og fester seg til venstre kant når de kommer dit
+const f=keyAt(beat)[1],kx=12+sp*2.7*CS+sp*.3,gw=Math.round(kx+Math.abs(f)*sp*.85+(f?sp*.45:sp*.2)),pad=Math.max(12,sp*1.15),gx=Math.max(0,X(0)-gw-pad);if(gx>0)staff(gx+8,X(0)-off);else{c.fillStyle=CC.bg;const g=c.createLinearGradient(gw,0,gw+12,0);g.addColorStop(0,CC.bg);g.addColorStop(1,CC.bg0);c.fillRect(0,0,gw,h);c.fillStyle=g;c.fillRect(gw,0,12,h);staff(8,gw);{const q=c.createLinearGradient(gw,0,gw+12,0);q.addColorStop(0,ink);q.addColorStop(1,ink.replace(/^rgb\((.*)\)$/,'rgba($1,0)'));c.fillStyle=q;c.globalAlpha=.3;for(const l of STF)c.fillRect(gw,Math.round(Y(l)),12,1);c.globalAlpha=1}}c.fillStyle=ink;c.globalAlpha=.3;c.fillRect(gx+8,yT,1,yB-yT+1);c.globalAlpha=1;
+glyph(c,'g',gx+12,Y(32)+.5,sp*CS);glyph(c,'f',gx+12,Y(24)+.5,sp*CS);keySig(c,f,gx+kx,sp,Y)}
 function setView(v){view=v;PPB=v==='n'?48:17;if(v!=='n')SH.off=0;$('tlw').classList.toggle('notes',v==='n');const b=$('view'),t=v==='n'?T.asBars:T.asNotes;b.setAttribute('aria-label',t);b.title=t;b.firstElementChild.className='ph '+(v==='n'?'ph-chart-bar-horizontal':'ph-music-notes');draw()}
 $('view').onclick=()=>{if(fl){cancelAnimationFrame(fl.raf);const w=fl.was;fl=null;if(w)start()}setView(view==='n'?'s':'n');try{localStorage.setItem('view',view)}catch(e){}};
 function cacheColors(){CC={mut:getComputedStyle($('posOf')).color,self:getComputedStyle($('self')).color,selc:getComputedStyle($('selc')).color,ink:getComputedStyle(document.body).color,bg:getComputedStyle(tl).backgroundColor,bg0:''};CC.bg0=CC.bg.replace(/^rgb\((.*)\)$/,'rgba($1,0)')}
